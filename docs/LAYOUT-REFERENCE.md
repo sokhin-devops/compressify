@@ -6,7 +6,9 @@ used in Compressify.
 
 ## Stack
 
-Angular 22 (standalone components, signals, OnPush everywhere), PrimeNG 22 with an Aura-based preset,
+`applayout` uses Angular 22 and PrimeNG 22. Compressify uses Angular 21 and PrimeNG 21.1.10 instead,
+because PrimeNG 22 needs a paid or Community PrimeUI license key and 21 is the last MIT release (see
+README). The stack: standalone components, signals, OnPush everywhere, PrimeNG with an Aura-based preset,
 Tailwind CSS 4 + `tailwindcss-primeui` (used instead of PrimeFlex, which PrimeNG no longer develops),
 SCSS with shared partials, Transloco for text, Vitest for unit tests.
 

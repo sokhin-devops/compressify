@@ -3,7 +3,7 @@
 Free image and video compression studio that runs entirely in the browser. Compress, convert and
 resize images and videos without uploading anything: there is no backend, no account and no paid API.
 
-Built with Angular 22, PrimeNG 22, Tailwind CSS 4, SCSS, Angular Signals, the Canvas API in Web Workers
+Built with Angular 21, PrimeNG 21 (MIT), Tailwind CSS 4, SCSS, Angular Signals, the Canvas API in Web Workers
 and FFmpeg.wasm. The layout, design tokens and shell components are adapted from the `applayout`
 reference project (see [docs/LAYOUT-REFERENCE.md](docs/LAYOUT-REFERENCE.md)).
 
@@ -12,7 +12,7 @@ reference project (see [docs/LAYOUT-REFERENCE.md](docs/LAYOUT-REFERENCE.md)).
 ```bash
 npm install
 npm start          # ng serve → http://localhost:4200
-npm test           # unit tests (Vitest)
+npm test           # unit tests (Vitest, via scripts/ng-test.mjs: works around a Windows drive-letter bug)
 npm run build      # production build → dist/compressify/browser
 ```
 
@@ -20,9 +20,24 @@ The production build is a static site: serve `dist/compressify/browser` from any
 SPA fallback to `index.html`. The FFmpeg core (`vendor/ffmpeg/`, about 31 MB) is copied from
 `node_modules` at build time and served by the app itself, so no CDN is involved.
 
-> PrimeNG 22 shows a small "Invalid PrimeUI License" badge until a license key is set in
-> [src/app/core/config/app-options.config.ts](src/app/core/config/app-options.config.ts). PrimeUI offers
-> a free Community License for individuals and small organisations (same setup as `applayout`).
+### Why Angular 21 and PrimeNG 21 (free, MIT)
+
+From version 22, PrimeNG and PrimeIcons are under the PrimeUI licence. PrimeNG 22 needs a license key
+and shows an "Invalid PrimeUI License" badge without one. To stay free with no key, Compressify uses
+the last MIT releases, and Angular 21 because PrimeNG 21 requires it:
+
+| Package | Version | Licence |
+| --- | --- | --- |
+| `primeng` | 21.1.10 (pinned) | MIT |
+| `@primeuix/themes` | 2.0.3 (pinned) | MIT |
+| `primeicons` | 7.0.0 (pinned) | MIT |
+| `@angular/*` | 21.2.x | MIT |
+
+These three Prime packages are pinned to exact versions on purpose. Before upgrading any of them, read
+the `LICENSE.md` inside the new version. PrimeNG 22+, PrimeIcons 8+ and `@primeuix/themes` 3+ are not
+MIT. Angular 21 is supported until about May 2027. After that, either get a free PrimeUI Community
+License key (https://primeui.dev/licenses/community) and move to Angular/PrimeNG 22+, or switch UI
+library.
 
 ### Theme and language
 
@@ -113,4 +128,5 @@ src/app
 - `@ffmpeg/core` (the FFmpeg WebAssembly build with x264) is **GPL-2.0-or-later**. Distributing the app
   with it means complying with the GPL for that component (keep its licence notice and make its source
   available, e.g. by linking to the ffmpeg.wasm project). `@ffmpeg/ffmpeg` is MIT.
-- PrimeNG 22 is under the PrimeUI licence (free Community License or paid Commercial License).
+- PrimeNG 21.1.10, `@primeuix/themes` 2.0.3 and PrimeIcons 7.0.0 are MIT (see
+  [Why Angular 21 and PrimeNG 21](#why-angular-21-and-primeng-21-free-mit)).

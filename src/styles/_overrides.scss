@@ -71,3 +71,21 @@ app-data-table {
     color: var(--color-text-secondary);
   }
 }
+
+// Base font size for PrimeNG 21 (@primeuix/themes 2), which has no typography
+// tokens: these components use 1rem (16px) instead of the app's base size.
+// The -sm / -lg variants keep their own sizes (formField sm/lg tokens).
+// In the `components` layer, so Tailwind utilities can still override it.
+@layer components {
+  .p-button:not(.p-button-sm, .p-button-lg),
+  .p-inputtext:not(.p-inputtext-sm, .p-inputtext-lg),
+  .p-select:not(.p-select-sm, .p-select-lg) .p-select-label,
+  .p-togglebutton:not(.p-togglebutton-sm, .p-togglebutton-lg) {
+    font-size: var(--font-size-base);
+  }
+
+  // Buttons with custom content (no label span) get the label's medium weight.
+  .p-button {
+    font-weight: var(--font-weight-medium);
+  }
+}

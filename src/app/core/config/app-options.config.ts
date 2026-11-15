@@ -46,10 +46,3 @@ export const APP_OPTIONS = new InjectionToken<AppOptions>('APP_OPTIONS', {
   providedIn: 'root',
   factory: () => DEFAULT_APP_OPTIONS,
 });
-
-/**
- * PrimeNG 22 verifies a PrimeUI license key at startup and shows a small
- * "Invalid PrimeUI License" badge when none is configured.
- * Paste your key here (or load it from your environment) to remove it.
- */
-export const PRIMEUI_LICENSE_KEY = '';

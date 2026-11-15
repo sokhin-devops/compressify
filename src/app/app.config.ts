@@ -11,7 +11,7 @@ import { provideTransloco } from '@jsverse/transloco';
 import { ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 import { createAppPreset } from '../styles/_primeng-theme';
-import { DEFAULT_APP_OPTIONS, PRIMEUI_LICENSE_KEY } from './core/config/app-options.config';
+import { DEFAULT_APP_OPTIONS } from './core/config/app-options.config';
 import { TranslocoHttpLoader } from './core/i18n/transloco-loader';
 import { LanguageService, readStoredLanguage } from './core/services/language.service';
 import { PageMetaService } from './core/services/page-meta.service';
@@ -30,7 +30,6 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withFetch()),
     providePrimeNG({
       ripple: false,
-      license: PRIMEUI_LICENSE_KEY || undefined,
       theme: {
         // Built with the saved primary colour so there is no colour flash on start.
         preset: createAppPreset(readStoredTheme().primary),

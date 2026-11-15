@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { updatePreset } from '@primeuix/themes';
-import { primarySemantic } from '../../../styles/_primeng-theme';
+import { primaryTokens } from '../../../styles/_primeng-theme';
 import { APP_OPTIONS, DEFAULT_APP_OPTIONS } from '../config/app-options.config';
 import { DEFAULT_PRIMARY } from '../config/theme.config';
 import { HeaderTextMode } from '../models/layout.model';
@@ -107,7 +107,7 @@ export class ThemeService {
         return;
       }
       this.appliedPrimary = primary;
-      updatePreset({ semantic: { primary: primarySemantic(primary) } });
+      updatePreset({ semantic: primaryTokens(primary) });
     });
 
     // Re-colour the header, Tailwind utilities and SCSS, and persist the choice.
