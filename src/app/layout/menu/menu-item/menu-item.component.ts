@@ -135,6 +135,18 @@ export class MenuItemComponent {
     }
   }
 
+  /**
+   * Choosing an entry closes the dropdown, also when it is the current page:
+   * the router does not navigate then, so the close-on-navigation effect
+   * would not run and the dropdown would stay open.
+   */
+  protected onSubmenuClick(event: MouseEvent): void {
+    const link = (event.target as HTMLElement).closest('a.menu-link');
+    if (link && this.floating()) {
+      this.close(false);
+    }
+  }
+
   protected onDocumentClick(event: MouseEvent): void {
     if (this.floating() && this.open() && !this.host.nativeElement.contains(event.target as Node)) {
       this.close(false);

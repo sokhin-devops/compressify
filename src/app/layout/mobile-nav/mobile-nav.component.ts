@@ -52,4 +52,11 @@ export class MobileNavComponent {
       this.layout.closeMobileMenu();
     });
   }
+
+  /** A link closes the drawer, also the current page (which does not navigate). */
+  protected onDrawerClick(event: MouseEvent): void {
+    if ((event.target as HTMLElement).closest('a')) {
+      this.layout.closeMobileMenu();
+    }
+  }
 }

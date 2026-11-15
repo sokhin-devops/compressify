@@ -84,15 +84,6 @@
     "videoConvertText": "Turn videos into MP4, WebM, MOV, MKV, GIF or MP3."
   },
   "dashboard": {
-    "welcome": "Welcome to Compressify",
-    "welcomeText": "Free image and video compression studio that runs in your browser.",
-    "privacy": "Your files never leave this device",
-    "step1Title": "Add your files",
-    "step1Text": "Drop images or videos onto any tool, browse for them, or paste from the clipboard.",
-    "step2Title": "Pick a preset",
-    "step2Text": "High quality, Balanced or Smallest, or fine-tune every setting yourself.",
-    "step3Title": "Compare and download",
-    "step3Text": "Check original against result side by side, then save files one by one or as a ZIP.",
     "statFiles": "Files processed",
     "statSaved": "Space saved",
     "statAverage": "Average saving",

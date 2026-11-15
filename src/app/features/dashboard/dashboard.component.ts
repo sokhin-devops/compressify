@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Button } from 'primeng/button';
@@ -11,18 +11,6 @@ import { FileSizePipe } from '../../shared/pipes/file-size.pipe';
 import { ConfirmDeleteService } from '../../shared/ui/confirm-delete/confirm-delete.service';
 import { EmptyStateComponent } from '../../shared/ui/empty-state/empty-state.component';
 import { StatCardComponent, StatTone } from '../../shared/ui/stat-card/stat-card.component';
-
-interface Step {
-  icon: string;
-  title: string;
-  text: string;
-}
-
-const STEPS: Step[] = [
-  { icon: 'pi pi-cloud-upload', title: 'dashboard.step1Title', text: 'dashboard.step1Text' },
-  { icon: 'pi pi-sliders-h', title: 'dashboard.step2Title', text: 'dashboard.step2Text' },
-  { icon: 'pi pi-download', title: 'dashboard.step3Title', text: 'dashboard.step3Text' },
-];
 
 function relativeTime(at: number, now: number, locale: string): string {
   const seconds = Math.round((at - now) / 1000);
@@ -38,7 +26,7 @@ function relativeTime(at: number, now: number, locale: string): string {
   return format.format(0, 'second');
 }
 
-/** Overview: how to start, lifetime totals, the tools and recent activity. */
+/** Overview: lifetime totals, the tools and recent activity. */
 @Component({
   selector: 'app-dashboard',
   imports: [
@@ -59,9 +47,7 @@ export default class DashboardComponent {
   private readonly language = inject(LanguageService);
   private readonly confirm = inject(ConfirmDeleteService);
 
-  protected readonly steps = STEPS;
   protected readonly tools = TOOLS;
-  protected readonly introOpen = signal(true);
 
   protected readonly stats = computed(() => {
     const state = this.history.state();
