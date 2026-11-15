@@ -1,0 +1,41 @@
+:host {
+  display: block;
+  flex: none;
+}
+
+// Height animation without measuring: grid rows go from 0fr to 1fr.
+.detail-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition:
+    grid-template-rows 200ms ease,
+    margin-bottom 200ms ease;
+}
+
+:host(.is-open) .detail-panel {
+  grid-template-rows: 1fr;
+  margin-bottom: var(--content-gap);
+}
+
+.detail-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.detail-card {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.detail-end {
+  @media (min-width: 768px) {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--color-border);
+  }
+}

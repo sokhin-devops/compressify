@@ -1,0 +1,39 @@
+<div
+  class="dropzone"
+  role="button"
+  tabindex="0"
+  [class.is-dragging]="dragging()"
+  [class.is-compact]="compact()"
+  [attr.aria-label]="title()"
+  [attr.aria-describedby]="hint() ? hintId : null"
+  (click)="browse()"
+  (keydown.enter)="browse()"
+  (keydown.space)="$event.preventDefault(); browse()"
+  (dragenter)="onDragEnter($event)"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave()"
+  (drop)="onDrop($event)"
+>
+  <span class="dropzone-icon" aria-hidden="true"><i [class]="icon()"></i></span>
+  <span class="dropzone-text">
+    <span class="dropzone-title">
+      {{ dragging() ? ('dropzone.release' | transloco) : title() }}
+    </span>
+    @if (hint()) {
+      <span class="dropzone-hint" [id]="hintId">{{ hint() }}</span>
+    }
+  </span>
+  <span class="dropzone-button" aria-hidden="true">
+    <i class="pi pi-folder-open"></i>{{ 'dropzone.browse' | transloco }}
+  </span>
+</div>
+<input
+  #picker
+  type="file"
+  class="sr-only"
+  tabindex="-1"
+  aria-hidden="true"
+  [accept]="accept()"
+  multiple
+  (change)="onPicked()"
+/>

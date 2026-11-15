@@ -1,0 +1,92 @@
+@let s = settings();
+<app-media-workspace
+  [queue]="store.queue"
+  accept="video/*,.mkv,.mov,.avi,.wmv,.flv,.m4v,.3gp,.ts,.mts"
+  dropTitle="videoCompress.dropTitle"
+  dropHint="videoCompress.dropHint"
+  outputLabel="summary.compressed"
+  zipName="compressify-videos.zip"
+>
+  <app-settings-panel settings (reset)="store.reset()">
+    <app-preset-picker
+      [options]="presets"
+      [value]="s.preset"
+      (valueChange)="setPreset($event)"
+      [label]="'presets.label' | transloco"
+    />
+
+    @if (custom()) {
+      <app-slider-field
+        [label]="'video.quality' | transloco"
+        [value]="s.crf"
+        (valueChange)="set('crf', $event)"
+        [min]="18"
+        [max]="40"
+        [display]="crfDisplay()"
+        [minLabel]="'video.crfMinLabel' | transloco"
+        [maxLabel]="'video.crfMaxLabel' | transloco"
+      />
+
+      <!-- Resolution and speed have long values, so they get a full row each. -->
+      <div class="grid grid-cols-2 gap-3">
+        <div class="app-field col-span-2">
+          <label class="app-field-label" for="vc-resolution">{{
+            'video.resolutionLabel' | transloco
+          }}</label>
+          <p-select
+            inputId="vc-resolution"
+            [options]="resolutions()"
+            optionLabel="label"
+            optionValue="value"
+            [ngModel]="s.resolution"
+            (ngModelChange)="set('resolution', $event)"
+            class="w-full"
+          />
+        </div>
+        <div class="app-field">
+          <label class="app-field-label" for="vc-fps">{{ 'video.fpsLabel' | transloco }}</label>
+          <p-select
+            inputId="vc-fps"
+            [options]="frameRates()"
+            optionLabel="label"
+            optionValue="value"
+            [ngModel]="s.fps"
+            (ngModelChange)="set('fps', $event)"
+            class="w-full"
+          />
+        </div>
+        <div class="app-field">
+          <label class="app-field-label" for="vc-audio">{{ 'video.audioLabel' | transloco }}</label>
+          <p-select
+            inputId="vc-audio"
+            [options]="audioModes()"
+            optionLabel="label"
+            optionValue="value"
+            [ngModel]="s.audio"
+            (ngModelChange)="set('audio', $event)"
+            class="w-full"
+          />
+        </div>
+        <div class="app-field col-span-2">
+          <label class="app-field-label" for="vc-speed">{{ 'video.speedLabel' | transloco }}</label>
+          <p-select
+            inputId="vc-speed"
+            [options]="speeds()"
+            optionLabel="label"
+            optionValue="value"
+            [ngModel]="s.speed"
+            (ngModelChange)="set('speed', $event)"
+            class="w-full"
+          />
+        </div>
+      </div>
+      <p class="app-field-hint -mt-2">{{ 'video.speedHint' | transloco }}</p>
+    }
+
+    <p class="app-note">
+      <i class="pi pi-video" aria-hidden="true"></i>
+      <span>{{ 'videoCompress.outputNote' | transloco }}</span>
+    </p>
+    <app-engine-status />
+  </app-settings-panel>
+</app-media-workspace>

@@ -1,0 +1,96 @@
+<div class="flex flex-col gap-4">
+  <section class="flex flex-col gap-2" [attr.aria-labelledby]="uid + '-primary'">
+    <h2 [id]="uid + '-primary'" class="section-title">{{ 'theme.primaryColor' | transloco }}</h2>
+    <div class="grid grid-cols-8 gap-2">
+      @for (preset of presets; track preset.id) {
+        @let selected = preset.hex === theme.primaryColor();
+        <button
+          type="button"
+          class="swatch"
+          [style.background]="preset.hex"
+          [style.color]="preset.checkColor"
+          [attr.aria-pressed]="selected"
+          [attr.aria-label]="preset.label | transloco"
+          [title]="preset.label | transloco"
+          (click)="theme.setPrimary(preset.hex)"
+        >
+          @if (selected) {
+            <i class="pi pi-check" aria-hidden="true"></i>
+          }
+        </button>
+      }
+    </div>
+  </section>
+
+  <section class="flex flex-col gap-2" [attr.aria-labelledby]="uid + '-custom'">
+    <h2 [id]="uid + '-custom'" class="section-title">{{ 'theme.customColor' | transloco }}</h2>
+    <p-colorpicker
+      [inline]="true"
+      format="hex"
+      [ngModel]="theme.primaryColor()"
+      (ngModelChange)="onPickerChange($event)"
+      class="self-center"
+    />
+    <div class="flex items-center gap-2">
+      <span class="preview" [style.background]="theme.primaryColor()" aria-hidden="true"></span>
+      <input
+        pInputText
+        #hexInput
+        class="flex-1 font-mono"
+        maxlength="7"
+        autocomplete="off"
+        spellcheck="false"
+        [value]="hexDraft()"
+        [invalid]="hexInvalid()"
+        [attr.aria-label]="'theme.hexLabel' | transloco"
+        [attr.aria-invalid]="hexInvalid()"
+        [attr.aria-describedby]="hexInvalid() ? uid + '-hex-error' : null"
+        (input)="onHexInput(hexInput.value)"
+      />
+    </div>
+    @if (hexInvalid()) {
+      <small [id]="uid + '-hex-error'" class="error-text">{{
+        'theme.hexInvalid' | transloco
+      }}</small>
+    }
+  </section>
+
+  <div class="flex items-center justify-between gap-3">
+    <label [for]="uid + '-dark'" class="text-sm font-semibold">{{
+      'theme.darkMode' | transloco
+    }}</label>
+    <p-toggleswitch
+      class="shrink-0"
+      [inputId]="uid + '-dark'"
+      [ngModel]="theme.darkMode()"
+      (ngModelChange)="onDarkModeChange($event)"
+    />
+  </div>
+
+  <section class="flex flex-col gap-2" [attr.aria-labelledby]="uid + '-layout'">
+    <h2 [id]="uid + '-layout'" class="section-title">{{ 'theme.layout' | transloco }}</h2>
+    <p-selectbutton
+      [options]="layoutModes"
+      optionValue="value"
+      [allowEmpty]="false"
+      [fluid]="true"
+      [ariaLabelledBy]="uid + '-layout'"
+      [ngModel]="layout.layoutMode()"
+      (ngModelChange)="layout.setLayoutMode($event)"
+    >
+      <ng-template #item let-option>
+        <i [class]="option.icon" aria-hidden="true"></i>
+        <span>{{ option.label | transloco }}</span>
+      </ng-template>
+    </p-selectbutton>
+  </section>
+
+  <p-button
+    [label]="'theme.reset' | transloco"
+    icon="pi pi-refresh"
+    [text]="true"
+    severity="secondary"
+    [disabled]="theme.primaryColor() === theme.defaultPrimary"
+    (onClick)="theme.reset()"
+  />
+</div>

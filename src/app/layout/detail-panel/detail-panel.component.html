@@ -1,0 +1,17 @@
+<section
+  class="detail-panel"
+  [id]="panelId()"
+  [attr.aria-label]="'layout.detail' | transloco"
+  [attr.inert]="open() ? null : ''"
+>
+  <div class="detail-clip">
+    <div class="app-card detail-card">
+      <div class="detail-column">
+        <ng-content select="[start]" />
+      </div>
+      <div class="detail-column detail-end">
+        <ng-content select="[end]" />
+      </div>
+    </div>
+  </div>
+</section>

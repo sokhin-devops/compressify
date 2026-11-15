@@ -1,0 +1,48 @@
+@use 'typography' as type;
+
+// Logo slot content. Swap this markup for your own logo.
+// A frosted pill on the header colour: a solid icon tile, then the app name.
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: var(--header-control-size);
+  padding: 0.25rem 0.875rem 0.25rem 0.25rem;
+  border: 1px solid color-mix(in srgb, var(--color-header-text) 24%, transparent);
+  border-radius: 0.75rem;
+  background: color-mix(in srgb, var(--color-header-text) 14%, transparent);
+  color: var(--color-header-text);
+  text-decoration: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--color-header-text) 34%, transparent);
+    background: color-mix(in srgb, var(--color-header-text) 20%, transparent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-header-text);
+    outline-offset: 2px;
+  }
+}
+
+// Solid tile in the header text colour; the icon takes the header colour.
+.app-logo-mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 0.5rem;
+  background: var(--color-header-text);
+  color: var(--color-header-bg);
+  font-size: 0.875rem;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+
+.app-logo-text {
+  @include type.heading(md);
+  white-space: nowrap;
+}

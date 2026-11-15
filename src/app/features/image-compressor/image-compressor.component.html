@@ -1,0 +1,96 @@
+@let s = settings();
+<app-media-workspace
+  [queue]="store.queue"
+  accept="image/*"
+  dropTitle="imageCompress.dropTitle"
+  dropHint="imageCompress.dropHint"
+  outputLabel="summary.compressed"
+  zipName="compressify-images.zip"
+>
+  <app-settings-panel settings (reset)="store.reset()">
+    <app-preset-picker
+      [options]="presets"
+      [value]="s.preset"
+      (valueChange)="setPreset($event)"
+      [label]="'presets.label' | transloco"
+    />
+
+    <app-image-format-select [value]="s.format" (valueChange)="setFormat($event)" />
+
+    @if (custom()) {
+      <app-slider-field
+        [label]="'imageCompress.quality' | transloco"
+        [value]="s.quality"
+        (valueChange)="store.update({ quality: $event })"
+        [min]="10"
+        [max]="100"
+        suffix="%"
+        [minLabel]="'imageCompress.smaller' | transloco"
+        [maxLabel]="'imageCompress.better' | transloco"
+      />
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="app-field">
+          <label class="app-field-label" for="ic-max-width">{{
+            'imageCompress.maxWidth' | transloco
+          }}</label>
+          <p-inputnumber
+            inputId="ic-max-width"
+            [ngModel]="s.maxWidth"
+            (ngModelChange)="store.update({ maxWidth: $event })"
+            [min]="1"
+            [max]="16384"
+            [useGrouping]="false"
+            suffix=" px"
+            [placeholder]="'imageCompress.originalSize' | transloco"
+            [fluid]="true"
+          />
+        </div>
+        <div class="app-field">
+          <label class="app-field-label" for="ic-max-height">{{
+            'imageCompress.maxHeight' | transloco
+          }}</label>
+          <p-inputnumber
+            inputId="ic-max-height"
+            [ngModel]="s.maxHeight"
+            (ngModelChange)="store.update({ maxHeight: $event })"
+            [min]="1"
+            [max]="16384"
+            [useGrouping]="false"
+            suffix=" px"
+            [placeholder]="'imageCompress.originalSize' | transloco"
+            [fluid]="true"
+          />
+        </div>
+      </div>
+      <p class="app-field-hint -mt-2">{{ 'imageCompress.maxSizeHint' | transloco }}</p>
+
+      <div class="app-field">
+        <label class="app-field-label" for="ic-target">{{
+          'imageCompress.target' | transloco
+        }}</label>
+        <p-inputnumber
+          inputId="ic-target"
+          [ngModel]="s.targetKb"
+          (ngModelChange)="store.update({ targetKb: $event })"
+          [min]="5"
+          [max]="100000"
+          suffix=" kB"
+          [disabled]="targetDisabled()"
+          [placeholder]="'imageCompress.noTarget' | transloco"
+          [fluid]="true"
+        />
+        <p class="app-field-hint">
+          {{
+            (targetDisabled() ? 'imageCompress.targetPng' : 'imageCompress.targetHint') | transloco
+          }}
+        </p>
+      </div>
+    }
+
+    <p class="app-note">
+      <i class="pi pi-shield" aria-hidden="true"></i>
+      <span>{{ 'imageCompress.metadataNote' | transloco }}</span>
+    </p>
+  </app-settings-panel>
+</app-media-workspace>

@@ -1,0 +1,37 @@
+<p-drawer
+  [(visible)]="drawerOpen"
+  position="left"
+  [header]="appName | transloco"
+  [style]="{ width: '18rem' }"
+  [ariaCloseLabel]="'common.close' | transloco"
+>
+  <nav [attr.aria-label]="'header.mainNav' | transloco">
+    <app-menu [items]="items()" orientation="vertical" />
+  </nav>
+</p-drawer>
+
+@if (layout.isMobile()) {
+  <nav class="bottom-bar" [attr.aria-label]="'header.quickNav' | transloco">
+    @for (entry of bottomItems(); track entry.item.id) {
+      <a
+        class="bottom-item"
+        [routerLink]="entry.route"
+        [class.is-active]="entry.active"
+        [attr.aria-current]="entry.active ? 'page' : null"
+      >
+        <i [class]="entry.item.icon ?? 'pi pi-circle'" aria-hidden="true"></i>
+        <span>{{ entry.item.label | transloco }}</span>
+      </a>
+    }
+    <button
+      type="button"
+      class="bottom-item"
+      aria-haspopup="dialog"
+      [attr.aria-expanded]="drawerOpen()"
+      (click)="layout.openMobileMenu()"
+    >
+      <i class="pi pi-ellipsis-h" aria-hidden="true"></i>
+      <span>{{ 'header.more' | transloco }}</span>
+    </button>
+  </nav>
+}

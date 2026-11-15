@@ -1,0 +1,40 @@
+<div class="breadcrumb-row">
+  <nav [attr.aria-label]="'layout.breadcrumb' | transloco" class="min-w-0">
+    <ol>
+      <li>
+        <a routerLink="/" class="crumb-home" [attr.aria-label]="'layout.home' | transloco">
+          <i class="pi pi-home" aria-hidden="true"></i>
+        </a>
+      </li>
+      @for (item of items(); track $index) {
+        <li>
+          <i class="pi pi-angle-right crumb-separator" aria-hidden="true"></i>
+          @if (item.route) {
+            <a class="crumb-link" [routerLink]="item.route">{{ item.label | transloco }}</a>
+          } @else {
+            <span class="crumb-current" aria-current="page">{{ item.label | transloco }}</span>
+          }
+        </li>
+      }
+    </ol>
+  </nav>
+
+  @if (showDetail()) {
+    @let open = layout.detailOpen();
+    <button
+      type="button"
+      class="detail-toggle"
+      aria-controls="app-detail-panel"
+      [attr.aria-expanded]="open"
+      (click)="layout.toggleDetail()"
+    >
+      <span>{{ 'layout.detail' | transloco }}</span>
+      <i
+        class="pi"
+        [class.pi-chevron-up]="open"
+        [class.pi-chevron-down]="!open"
+        aria-hidden="true"
+      ></i>
+    </button>
+  }
+</div>

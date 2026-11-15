@@ -1,0 +1,52 @@
+<div class="settings">
+  <aside class="settings-aside">
+    <nav class="settings-nav" [attr.aria-label]="'settings.menuLabel' | transloco">
+      <ul>
+        @for (item of items(); track item.id) {
+          <li>
+            <a
+              class="settings-link"
+              [routerLink]="item.route"
+              routerLinkActive="is-active"
+              ariaCurrentWhenActive="page"
+            >
+              @if (item.icon) {
+                <i [class]="item.icon" aria-hidden="true"></i>
+              }
+              <span>{{ item.label | transloco }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+    <div class="settings-footer">
+      <ng-content select="[footerAction]" />
+    </div>
+  </aside>
+
+  <section class="settings-content">
+    <div class="settings-mobile-menu">
+      <p-select
+        class="w-full"
+        [options]="items()"
+        optionLabel="label"
+        optionValue="route"
+        [ariaLabel]="'settings.menuLabel' | transloco"
+        [ngModel]="activeRoute()"
+        (ngModelChange)="navigate($event)"
+      >
+        <ng-template #selectedItem let-option>
+          <span class="flex items-center gap-2">
+            <i [class]="option.icon" aria-hidden="true"></i>{{ option.label | transloco }}
+          </span>
+        </ng-template>
+        <ng-template #item let-option>
+          <span class="flex items-center gap-2">
+            <i [class]="option.icon" aria-hidden="true"></i>{{ option.label | transloco }}
+          </span>
+        </ng-template>
+      </p-select>
+    </div>
+    <router-outlet />
+  </section>
+</div>

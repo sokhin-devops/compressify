@@ -1,0 +1,199 @@
+@use 'typography' as type;
+
+:host {
+  display: block;
+  flex: none;
+  position: relative;
+  // Above the content so menu dropdowns overlap it.
+  z-index: 40;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: var(--header-height);
+  padding-inline: var(--shell-gutter);
+  background: var(--color-header-bg);
+  color: var(--color-header-text);
+  box-shadow: 0 1px 3px rgb(16 24 40 / 0.12);
+
+  @media (max-width: 639.98px) {
+    gap: 0.75rem;
+  }
+}
+
+.header-start {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.header-nav {
+  align-self: stretch;
+  min-width: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+// ---- One style for every header control --------------------------------
+// Same height, radius, icon size, text style and hover/open/active bands as
+// the menu bar, so the whole header reads as one system.
+.header-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: var(--header-control-size);
+  min-width: var(--header-control-size);
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-header-text);
+  font: inherit;
+  @include type.text(base);
+  @include type.weight(medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+
+  > .pi {
+    font-size: 1rem;
+  }
+
+  > .header-chevron {
+    font-size: 0.75rem;
+  }
+
+  &:hover {
+    background: var(--color-header-hover);
+  }
+
+  &.is-open,
+  &.is-active {
+    background: var(--color-header-active);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-header-text);
+    outline-offset: -2px;
+  }
+
+  &.is-icon {
+    width: var(--header-control-size);
+    padding: 0;
+  }
+}
+
+// "Processed on your device" badge, in the frosted style of the logo pill.
+.header-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 1.75rem;
+  padding: 0 0.625rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-header-text) 14%, transparent);
+  color: var(--color-header-text);
+  @include type.text(xs);
+  @include type.weight(semibold);
+  white-space: nowrap;
+
+  > .pi {
+    font-size: 0.75rem;
+  }
+
+  @media (max-width: 639.98px) {
+    display: none;
+  }
+}
+
+// Language toggle: a frosted pill like the logo; the active language is a solid
+// segment in the header text colour. One click switches.
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 1.875rem;
+  margin-inline: 0.25rem;
+  padding: 2px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-header-text) 14%, transparent);
+}
+
+.lang-option {
+  height: 100%;
+  min-width: 2.25rem;
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-header-text);
+  font: inherit;
+  @include type.text(xs);
+  @include type.weight(semibold);
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+
+  &:hover:not(.is-active) {
+    background: color-mix(in srgb, var(--color-header-text) 16%, transparent);
+  }
+
+  &.is-active {
+    background: var(--color-header-text);
+    color: var(--color-header-bg);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-header-text);
+    outline-offset: 1px;
+  }
+}
+
+.header-divider {
+  width: 1px;
+  height: 1.25rem;
+  margin-inline: 0.375rem;
+  background: color-mix(in srgb, var(--color-header-text) 28%, transparent);
+
+  @media (max-width: 639.98px) {
+    display: none;
+  }
+}
+
+// Count badge kept inside the button, ringed with the header colour.
+.header-badge {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  min-width: 1rem;
+  height: 1rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--p-red-600);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px var(--color-header-bg);
+  font-size: var(--font-size-2xs);
+  line-height: 1rem;
+  @include type.weight(semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}

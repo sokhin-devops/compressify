@@ -1,0 +1,107 @@
+@let s = settings();
+<app-media-workspace
+  [queue]="store.queue"
+  accept="video/*,.mkv,.mov,.avi,.wmv,.flv,.m4v,.3gp,.ts,.mts"
+  dropTitle="videoConvert.dropTitle"
+  dropHint="videoConvert.dropHint"
+  outputLabel="summary.converted"
+  zipName="compressify-converted.zip"
+  [showSavings]="false"
+>
+  <app-settings-panel settings (reset)="store.reset()">
+    <app-preset-picker
+      [options]="targets"
+      [value]="s.target"
+      (valueChange)="setTarget($event)"
+      [label]="'videoConvert.target' | transloco"
+    />
+
+    @if (target().supportsCopy) {
+      <div class="flex items-start justify-between gap-3">
+        <div class="app-field">
+          <label for="vconv-copy" class="app-field-label">{{
+            'videoConvert.copy' | transloco
+          }}</label>
+          <p class="app-field-hint">{{ 'videoConvert.copyHint' | transloco }}</p>
+        </div>
+        <p-toggleswitch
+          class="shrink-0"
+          inputId="vconv-copy"
+          [ngModel]="s.streamCopy"
+          (ngModelChange)="set('streamCopy', $event)"
+        />
+      </div>
+    }
+
+    @if (!copying()) {
+      <div class="app-field">
+        <span class="app-field-label" id="vconv-quality">{{
+          'videoConvert.quality' | transloco
+        }}</span>
+        <p-selectbutton
+          [options]="qualities"
+          optionValue="value"
+          [allowEmpty]="false"
+          [fluid]="true"
+          ariaLabelledBy="vconv-quality"
+          [ngModel]="s.quality"
+          (ngModelChange)="set('quality', $event)"
+        >
+          <ng-template #item let-option>{{ option.label | transloco }}</ng-template>
+        </p-selectbutton>
+      </div>
+    }
+
+    @if (showResolution()) {
+      <div class="app-field">
+        <label class="app-field-label" for="vconv-resolution">{{
+          'video.resolutionLabel' | transloco
+        }}</label>
+        <p-select
+          inputId="vconv-resolution"
+          [options]="resolutions()"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="s.resolution"
+          (ngModelChange)="set('resolution', $event)"
+          class="w-full"
+        />
+      </div>
+    }
+
+    @if (s.target === 'gif') {
+      <app-slider-field
+        [label]="'videoConvert.gifFps' | transloco"
+        [value]="s.gifFps"
+        (valueChange)="set('gifFps', $event)"
+        [min]="5"
+        [max]="30"
+        suffix=" fps"
+      />
+      <div class="app-field">
+        <label class="app-field-label" for="vconv-gif-width">{{
+          'videoConvert.gifWidth' | transloco
+        }}</label>
+        <p-select
+          inputId="vconv-gif-width"
+          [options]="gifWidths"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="s.gifWidth"
+          (ngModelChange)="set('gifWidth', $event)"
+          class="w-full"
+        />
+        <p class="app-field-hint">{{ 'videoConvert.gifHint' | transloco }}</p>
+      </div>
+    }
+
+    @if (s.target === 'webm') {
+      <p class="app-note">
+        <i class="pi pi-clock" aria-hidden="true"></i>
+        <span>{{ 'videoConvert.webmNote' | transloco }}</span>
+      </p>
+    }
+
+    <app-engine-status />
+  </app-settings-panel>
+</app-media-workspace>

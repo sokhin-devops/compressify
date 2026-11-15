@@ -1,0 +1,87 @@
+@let entry = item();
+@if (hasChildren()) {
+  <button
+    #trigger
+    type="button"
+    class="menu-link"
+    [class.is-active]="active()"
+    [class.is-open]="open()"
+    [attr.aria-expanded]="open()"
+    [attr.aria-controls]="submenuId"
+    [attr.aria-label]="collapsed() ? (entry.label | transloco) : null"
+    [pTooltip]="entry.label | transloco"
+    [tooltipDisabled]="!collapsed() || open()"
+    tooltipPosition="right"
+    (click)="toggle()"
+    (keydown)="onTriggerKeydown($event)"
+  >
+    @if (entry.icon && showIcon()) {
+      <i class="menu-icon" [class]="entry.icon" aria-hidden="true"></i>
+    }
+    @if (!collapsed()) {
+      <span class="menu-label">{{ entry.label | transloco }}</span>
+      <i class="pi pi-angle-down menu-chevron" aria-hidden="true"></i>
+    }
+  </button>
+  @if (floating()) {
+    <!-- Dropdown (header) or flyout (collapsed sidebar) -->
+    @if (open()) {
+      <ul
+        class="submenu is-floating"
+        [id]="submenuId"
+        [class.is-header-dropdown]="orientation() === 'horizontal'"
+        (keydown)="onSubmenuKeydown($event)"
+      >
+        @for (child of entry.children; track child.id) {
+          <li>
+            <app-menu-item
+              [item]="child"
+              orientation="vertical"
+              [depth]="depth() + 1"
+              [showIcon]="false"
+              [inHeader]="inHeader() || orientation() === 'horizontal'"
+            />
+          </li>
+        }
+      </ul>
+    }
+  } @else {
+    <!-- Sidebar / drawer accordion: animated height, unreachable while closed -->
+    <div class="submenu-collapse" [class.is-open]="open()" [attr.inert]="open() ? null : ''">
+      <ul class="submenu is-inline" [id]="submenuId" (keydown)="onSubmenuKeydown($event)">
+        @for (child of entry.children; track child.id) {
+          <li>
+            <app-menu-item
+              [item]="child"
+              orientation="vertical"
+              [depth]="depth() + 1"
+              [indent]="true"
+              [showIcon]="false"
+            />
+          </li>
+        }
+      </ul>
+    </div>
+  }
+} @else {
+  <a
+    class="menu-link"
+    [routerLink]="entry.route"
+    [class.is-active]="active()"
+    [attr.aria-current]="active() ? 'page' : null"
+    [attr.aria-label]="collapsed() ? (entry.label | transloco) : null"
+    [pTooltip]="entry.label | transloco"
+    [tooltipDisabled]="!collapsed()"
+    tooltipPosition="right"
+  >
+    @if (entry.icon && showIcon()) {
+      <i class="menu-icon" [class]="entry.icon" aria-hidden="true"></i>
+    }
+    @if (!collapsed()) {
+      <span class="menu-label">{{ entry.label | transloco }}</span>
+    }
+    @if (entry.badge !== undefined && !collapsed()) {
+      <span class="menu-badge">{{ entry.badge }}</span>
+    }
+  </a>
+}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Compressify</title>
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Free image and video compression studio. Compress, convert and resize files privately in your browser - nothing is uploaded."
+    />
+    <meta name="theme-color" content="#2a8f06" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <script>
+      // Paint the saved theme before Angular starts, to avoid a colour flash.
+      // ThemeService writes these values (see core/services/theme.service.ts).
+      (function () {
+        try {
+          var theme = JSON.parse(localStorage.getItem('app.theme') || 'null');
+          var lang = JSON.parse(localStorage.getItem('app.language') || 'null');
+          var root = document.documentElement;
+          if (lang && typeof lang.code === 'string') root.lang = lang.code;
+          if (!theme) return;
+          if (theme.dark) root.classList.add('app-dark');
+          var vars = theme.vars || {};
+          for (var name in vars) {
+            if (/^--color-[a-z0-9-]+$/.test(name)) root.style.setProperty(name, String(vars[name]));
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      /* Start-up screen. It stays over the app until the first page, its
+         translations and icons are ready, then SplashService fades it out
+         (core/services/splash.service.ts). Uses the saved theme colours
+         restored by the script above. */
+      .app-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 2000;
+        display: grid;
+        place-items: center;
+        background: var(--color-bg, #f4f6f8);
+        transition: opacity 0.3s ease;
+      }
+      .app-splash.is-leaving {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .app-splash.is-leaving .app-splash-loader {
+        transform: scale(0.92);
+      }
+      .app-splash-loader {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 4rem;
+        height: 4rem;
+        border-radius: 50%;
+        background: var(--color-surface, #ffffff);
+        box-shadow: 0 1px 3px rgb(16 24 40 / 0.08);
+        transition: transform 0.3s ease;
+      }
+      /* The spinning ring around the logo. */
+      .app-splash-loader::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 4px solid color-mix(in srgb, var(--color-text, #1f2a37) 10%, transparent);
+        border-top-color: var(--color-primary, #2a8f06);
+        border-radius: 50%;
+        animation: app-splash-spin 0.9s linear infinite;
+      }
+      /* The logo. Swap this SVG for your own logo. */
+      .app-splash-logo {
+        width: 1.75rem;
+        height: 1.75rem;
+        color: var(--color-primary, #2a8f06);
+      }
+      .app-splash-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      @keyframes app-splash-spin {
+        to {
+          transform: rotate(1turn);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .app-splash-loader::before {
+          animation-duration: 2.5s;
+        }
+        .app-splash,
+        .app-splash-loader {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <app-root></app-root>
+    <div id="app-splash" class="app-splash" role="status">
+      <div class="app-splash-loader">
+        <svg
+          class="app-splash-logo"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20 4l-6 6M14 5v5h5" />
+          <path d="M4 20l6-6M10 19v-5H5" />
+        </svg>
+      </div>
+      <span class="app-splash-label">Loading…</span>
+    </div>
+    <script>
+      // Read the loading label in the saved language.
+      if (document.documentElement.lang === 'km') {
+        document.querySelector('.app-splash-label').textContent = 'កំពុងផ្ទុក…';
+      }
+    </script>
+  </body>
+</html>

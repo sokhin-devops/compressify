@@ -1,0 +1,20 @@
+/*
+ * Fonts, matching the main client app (localize.saas.accounting.clientapp):
+ *
+ *   font-family: sans-serif, 'KhmerOS_battambang';
+ *
+ * Latin text uses the system sans-serif (Arial on Windows, Helvetica on macOS).
+ * Khmer characters fall through to Khmer OS Battambang (v1.10, khmeros.info),
+ * self-hosted from ./fonts. The face is limited to the Khmer block, so pages
+ * without Khmer text never download it.
+ *
+ * The font has a regular weight only; bold Khmer is synthesised by the browser.
+ */
+@font-face {
+  font-family: 'KhmerOS_battambang';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/KhmerOS_battambang.ttf') format('truetype');
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}

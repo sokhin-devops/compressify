@@ -1,0 +1,45 @@
+@use 'typography' as type;
+
+:host {
+  display: block;
+}
+
+.section-title {
+  margin: 0;
+  @include type.text(sm);
+  @include type.weight(semibold);
+  color: var(--color-text);
+}
+
+.swatch {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-border);
+  cursor: pointer;
+  font-size: 0.75rem;
+
+  &[aria-pressed='true'] {
+    box-shadow: 0 0 0 2px var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-text);
+    outline-offset: 2px;
+  }
+}
+
+.preview {
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-border);
+}
+
+.error-text {
+  color: var(--p-red-600);
+}

@@ -1,0 +1,100 @@
+@use 'typography' as type;
+
+:host {
+  display: flex;
+  justify-content: center;
+}
+
+.compare {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: repeating-conic-gradient(var(--color-bg) 0% 25%, var(--color-surface) 0% 50%) 50% /
+    16px 16px;
+  user-select: none;
+  // Keep the aspect ratio when height is the limiting side; leave room for the
+  // dialog header, the numbers bar and the footer.
+  height: min(62vh, calc(100dvh - 17rem));
+  width: auto;
+
+  @media (max-width: 767.98px) {
+    height: auto;
+    width: 100%;
+  }
+}
+
+.compare-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.compare-after {
+  clip-path: inset(0 0 0 var(--compare-position));
+}
+
+.compare-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--compare-position);
+  width: 2px;
+  margin-left: -1px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25);
+  pointer-events: none;
+}
+
+.compare-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #1f2a37;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+  transform: translate(-50%, -50%);
+}
+
+.compare-tag {
+  position: absolute;
+  top: 0.5rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.6);
+  color: #ffffff;
+  @include type.text(xs);
+  @include type.weight(medium);
+  pointer-events: none;
+
+  &.is-before {
+    left: 0.5rem;
+  }
+
+  &.is-after {
+    right: 0.5rem;
+  }
+}
+
+.compare-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.compare:has(.compare-range:focus-visible) {
+  outline: 2px solid var(--color-primary-strong);
+  outline-offset: 2px;
+}

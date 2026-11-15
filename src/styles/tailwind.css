@@ -1,0 +1,71 @@
+/*
+ * Layer order: PrimeNG's layer sits before `components` and `utilities`,
+ * so Tailwind utilities can override PrimeNG styles.
+ * Must match `cssLayer.order` in app.config.ts.
+ */
+@layer theme, base, primeng, components, utilities;
+
+@import 'tailwindcss';
+@import 'tailwindcss-primeui';
+
+/* Dark mode follows the `.app-dark` class on <html> (same selector as PrimeNG). */
+@custom-variant dark (&:where(.app-dark, .app-dark *));
+
+/*
+ * Map the design tokens from _tokens.scss into Tailwind.
+ * `inline` makes utilities reference the runtime CSS variables directly,
+ * so a theme change at runtime re-colours Tailwind classes too.
+ * Names are prefixed with `app-` to avoid clashing with tailwindcss-primeui's
+ * `primary` / `surface` colours (which follow PrimeNG's palette).
+ */
+@theme inline {
+  --color-app-primary: var(--color-primary);
+  --color-app-primary-600: var(--color-primary-600);
+  --color-app-primary-50: var(--color-primary-50);
+  --color-app-primary-strong: var(--color-primary-strong);
+  --color-app-on-primary: var(--color-on-primary);
+  --color-app-surface: var(--color-surface);
+  --color-app-bg: var(--color-bg);
+  --color-app-border: var(--color-border);
+  --color-app-text: var(--color-text);
+  --color-app-text-secondary: var(--color-text-secondary);
+  --color-app-muted: var(--color-muted);
+  --color-app-danger: var(--color-danger);
+
+  --color-tone-peach: var(--tone-peach);
+  --color-tone-teal: var(--tone-teal);
+  --color-tone-lavender: var(--tone-lavender);
+  --color-tone-sky: var(--tone-sky);
+  --color-tone-mint: var(--tone-mint);
+  --color-tone-pink: var(--tone-pink);
+
+  --radius-app-card: var(--radius-card);
+  --radius-app-control: var(--radius-control);
+
+  --shadow-app-card: var(--shadow-card);
+
+  /* Fonts and the type scale from _tokens.scss: text-2xs … text-2xl, font-sans, font-mono. */
+  --font-sans: var(--font-family-base);
+  --font-mono: var(--font-family-mono);
+
+  --text-2xs: var(--font-size-2xs);
+  --text-2xs--line-height: var(--line-height-2xs);
+  --text-xs: var(--font-size-xs);
+  --text-xs--line-height: var(--line-height-xs);
+  --text-sm: var(--font-size-sm);
+  --text-sm--line-height: var(--line-height-sm);
+  --text-base: var(--font-size-base);
+  --text-base--line-height: var(--line-height-base);
+  --text-md: var(--font-size-md);
+  --text-md--line-height: var(--line-height-md);
+  --text-lg: var(--font-size-lg);
+  --text-lg--line-height: var(--line-height-lg);
+  --text-xl: var(--font-size-xl);
+  --text-xl--line-height: var(--line-height-xl);
+  --text-2xl: var(--font-size-2xl);
+  --text-2xl--line-height: var(--line-height-2xl);
+
+  /* font-normal / font-medium / font-semibold keep Tailwind's 400 / 500 / 600,
+     which match --font-weight-* in _tokens.scss. */
+  --tracking-tight: var(--letter-spacing-tight);
+}

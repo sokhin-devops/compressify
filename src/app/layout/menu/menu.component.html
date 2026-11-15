@@ -1,0 +1,19 @@
+@for (group of groups(); track $index) {
+  @if (group.group) {
+    <p class="menu-group">{{ group.group | transloco }}</p>
+  } @else if (collapsed() && !$first) {
+    <hr class="menu-divider" />
+  }
+  <ul class="menu-list" (keydown)="onKeydown($event)">
+    @for (item of group.items; track item.id) {
+      <li class="menu-entry">
+        <app-menu-item
+          [item]="item"
+          [orientation]="orientation()"
+          [collapsed]="collapsed()"
+          [showIcon]="showIcons()"
+        />
+      </li>
+    }
+  </ul>
+}

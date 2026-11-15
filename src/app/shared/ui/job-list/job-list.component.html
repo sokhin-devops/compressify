@@ -1,0 +1,177 @@
+<ul class="job-list" role="list" [attr.aria-label]="'job.listLabel' | transloco">
+  @for (job of jobs(); track job.id) {
+    @let result = job.result;
+    <li
+      class="job"
+      [class.is-done]="job.status === 'done'"
+      [class.is-error]="job.status === 'error'"
+    >
+      <div class="job-thumb" aria-hidden="true">
+        @if (job.thumbUrl) {
+          <img [src]="job.thumbUrl" alt="" decoding="async" />
+        } @else {
+          <i [class]="job.kind === 'image' ? 'pi pi-image' : 'pi pi-video'"></i>
+        }
+        @if (job.kind === 'video') {
+          <span class="job-kind"><i class="pi pi-play"></i></span>
+        }
+      </div>
+
+      <div class="job-main">
+        <p class="job-name" [title]="job.file.name">{{ job.file.name }}</p>
+        <p class="job-meta">
+          <span>{{ formatLabel(job.file) }}</span>
+          @if (job.info.width && job.info.height) {
+            <span>{{ job.info.width }}×{{ job.info.height }}</span>
+          }
+          @if (job.info.duration) {
+            <span>{{ job.info.duration | duration }}</span>
+          }
+          @if (
+            result?.width &&
+            result?.height &&
+            (result?.width !== job.info.width || result?.height !== job.info.height)
+          ) {
+            <span class="job-meta-new">
+              <i class="pi pi-arrow-right" aria-hidden="true"></i>
+              <span class="sr-only">{{ 'job.newSize' | transloco }}</span>
+              {{ result?.width }}×{{ result?.height }}
+            </span>
+          }
+        </p>
+
+        @switch (job.status) {
+          @case ('processing') {
+            <div class="job-progress">
+              <p-progressbar
+                [value]="percent(job)"
+                [mode]="job.kind === 'image' ? 'indeterminate' : 'determinate'"
+                [showValue]="false"
+                [ariaLabel]="'job.progressLabel' | transloco: { name: job.file.name }"
+                styleClass="job-bar"
+              />
+              <span class="job-stage">
+                {{ job.stage ?? 'job.stage.processing' | transloco }}
+                @if (job.kind === 'video' && job.stage === 'job.stage.encoding') {
+                  · {{ percent(job) }}%
+                }
+              </span>
+            </div>
+          }
+          @case ('error') {
+            <p class="job-error">
+              <i class="pi pi-exclamation-circle" aria-hidden="true"></i>
+              {{ job.error ?? 'job.error.unknown' | transloco: job.errorParams ?? {} }}
+            </p>
+            @if (job.errorDetail) {
+              <details class="job-detail">
+                <summary>{{ 'job.details' | transloco }}</summary>
+                <pre>{{ job.errorDetail }}</pre>
+              </details>
+            }
+          }
+        }
+      </div>
+
+      <div class="job-sizes">
+        <span class="job-size" [class.is-old]="!!result">{{ job.file.size | fileSize }}</span>
+        @if (result) {
+          <i class="pi pi-arrow-right job-arrow" aria-hidden="true"></i>
+          <span class="job-size is-new">{{ result.size | fileSize }}</span>
+          @if (showSavings()) {
+            <p-tag [value]="savedLabel(job)" [severity]="savedSeverity(job)" [rounded]="true" />
+          }
+        }
+      </div>
+
+      <div class="job-status">
+        @switch (job.status) {
+          @case ('queued') {
+            <p-tag [value]="'job.status.queued' | transloco" severity="secondary" />
+          }
+          @case ('cancelled') {
+            <p-tag [value]="'job.status.cancelled' | transloco" severity="secondary" />
+          }
+          @case ('error') {
+            <p-tag [value]="'job.status.error' | transloco" severity="danger" />
+          }
+          @case ('done') {
+            @if (result?.keptOriginal) {
+              <p-tag
+                [value]="'job.status.keptOriginal' | transloco"
+                severity="info"
+                [pTooltip]="'job.keptOriginalHint' | transloco"
+                tooltipPosition="top"
+              />
+            } @else if (isOutdated(job)) {
+              <p-tag
+                [value]="'job.status.outdated' | transloco"
+                severity="warn"
+                [pTooltip]="'job.outdatedHint' | transloco"
+                tooltipPosition="top"
+              />
+            }
+          }
+        }
+      </div>
+
+      <div class="job-actions">
+        @if (job.status === 'done') {
+          <p-button
+            icon="pi pi-eye"
+            [text]="true"
+            [rounded]="true"
+            severity="secondary"
+            [ariaLabel]="'job.preview' | transloco: { name: job.file.name }"
+            [pTooltip]="'job.previewShort' | transloco"
+            tooltipPosition="top"
+            (onClick)="preview.emit(job)"
+          />
+          <p-button
+            icon="pi pi-download"
+            [text]="true"
+            [rounded]="true"
+            [ariaLabel]="'job.download' | transloco: { name: result?.fileName }"
+            [pTooltip]="'job.downloadShort' | transloco"
+            tooltipPosition="top"
+            (onClick)="download.emit(job)"
+          />
+        }
+        @if (job.status === 'processing' || job.status === 'queued') {
+          <p-button
+            icon="pi pi-stop-circle"
+            [text]="true"
+            [rounded]="true"
+            severity="secondary"
+            [ariaLabel]="'job.cancel' | transloco: { name: job.file.name }"
+            [pTooltip]="'job.cancelShort' | transloco"
+            tooltipPosition="top"
+            (onClick)="cancel.emit(job)"
+          />
+        }
+        @if (job.status === 'error' || job.status === 'cancelled') {
+          <p-button
+            icon="pi pi-refresh"
+            [text]="true"
+            [rounded]="true"
+            severity="secondary"
+            [ariaLabel]="'job.retry' | transloco: { name: job.file.name }"
+            [pTooltip]="'job.retryShort' | transloco"
+            tooltipPosition="top"
+            (onClick)="retry.emit(job)"
+          />
+        }
+        <p-button
+          icon="pi pi-times"
+          [text]="true"
+          [rounded]="true"
+          severity="secondary"
+          [ariaLabel]="'job.remove' | transloco: { name: job.file.name }"
+          [pTooltip]="'job.removeShort' | transloco"
+          tooltipPosition="top"
+          (onClick)="remove.emit(job)"
+        />
+      </div>
+    </li>
+  }
+</ul>

@@ -1,0 +1,86 @@
+<h2 class="m-0 mb-3 text-lg font-semibold tracking-tight">{{ 'settings.about' | transloco }}</h2>
+
+<div class="grid gap-4 xl:grid-cols-2">
+  <section class="app-card p-5" aria-labelledby="about-privacy">
+    <h3 id="about-privacy" class="m-0 mb-1 flex items-center gap-2 text-md font-semibold">
+      <i class="pi pi-shield text-app-primary-strong" aria-hidden="true"></i>
+      {{ 'about.privacyTitle' | transloco }}
+    </h3>
+    <p class="m-0 mb-3 text-sm text-app-muted">{{ 'about.privacyIntro' | transloco }}</p>
+    <ul class="m-0 flex list-none flex-col gap-3 p-0">
+      @for (point of privacyPoints; track point.text) {
+        <li class="flex gap-3 text-sm">
+          <i [class]="point.icon + ' mt-0.5 text-app-primary-strong'" aria-hidden="true"></i>
+          <span>{{ point.text | transloco }}</span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="app-card p-5" aria-labelledby="about-browser">
+    <h3 id="about-browser" class="m-0 mb-3 flex items-center gap-2 text-md font-semibold">
+      <i class="pi pi-microchip text-app-primary-strong" aria-hidden="true"></i>
+      {{ 'about.browserTitle' | transloco }}
+    </h3>
+    <ul class="m-0 list-none p-0">
+      @for (check of checks(); track check.label) {
+        <li class="flex items-start gap-3 border-b border-app-border py-2 last:border-b-0">
+          @if (check.value) {
+            <span class="min-w-5 text-center font-semibold text-app-primary-strong">{{
+              check.value
+            }}</span>
+          } @else {
+            <i
+              class="pi mt-0.5"
+              [class.pi-check-circle]="check.ok"
+              [class.text-app-primary-strong]="check.ok"
+              [class.pi-minus-circle]="!check.ok"
+              [class.text-app-muted]="!check.ok"
+              aria-hidden="true"
+            ></i>
+          }
+          <span class="flex flex-col">
+            <span class="text-sm font-medium">
+              {{ check.label | transloco }}
+              @if (!check.value) {
+                <span class="sr-only"
+                  >: {{ (check.ok ? 'about.yes' : 'about.no') | transloco }}</span
+                >
+              }
+            </span>
+            <span class="text-xs text-app-muted">{{ check.hint | transloco }}</span>
+          </span>
+        </li>
+      }
+    </ul>
+  </section>
+
+  <section class="app-card flex flex-col gap-3 p-5" aria-labelledby="about-engine">
+    <h3 id="about-engine" class="m-0 flex items-center gap-2 text-md font-semibold">
+      <i class="pi pi-video text-app-primary-strong" aria-hidden="true"></i>
+      {{ 'about.engineTitle' | transloco }}
+    </h3>
+    <p class="m-0 text-sm text-app-muted">{{ 'about.engineText' | transloco }}</p>
+    <app-engine-status />
+    @if (engine.state() === 'ready') {
+      <p-button
+        [label]="'about.unload' | transloco"
+        icon="pi pi-power-off"
+        severity="secondary"
+        [outlined]="true"
+        size="small"
+        class="self-start"
+        (onClick)="engine.terminate()"
+      />
+    }
+  </section>
+
+  <section class="app-card flex flex-col gap-2 p-5" aria-labelledby="about-credits">
+    <h3 id="about-credits" class="m-0 flex items-center gap-2 text-md font-semibold">
+      <i class="pi pi-heart text-app-primary-strong" aria-hidden="true"></i>
+      {{ 'about.creditsTitle' | transloco }}
+    </h3>
+    <p class="m-0 text-sm">{{ 'about.credits' | transloco }}</p>
+    <p class="m-0 text-xs text-app-muted">{{ 'about.license' | transloco }}</p>
+  </section>
+</div>

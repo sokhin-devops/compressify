@@ -1,0 +1,7 @@
+<div class="stat-card" [style.background]="'var(--tone-' + tone() + ')'">
+  <span class="stat-icon" aria-hidden="true"><i [class]="icon()"></i></span>
+  <div class="min-w-0">
+    <p class="stat-label">{{ label() }}</p>
+    <p class="stat-value">{{ value() }}</p>
+  </div>
+</div>

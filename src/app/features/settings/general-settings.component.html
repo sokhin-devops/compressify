@@ -1,0 +1,86 @@
+@let s = state();
+<div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+  <h2 class="m-0 text-lg font-semibold tracking-tight">{{ 'settings.general' | transloco }}</h2>
+  <p-button
+    [label]="'settings.resetDefaults' | transloco"
+    icon="pi pi-undo"
+    severity="secondary"
+    [text]="true"
+    (onClick)="preferences.reset()"
+  />
+</div>
+
+<div class="grid gap-4 xl:grid-cols-2">
+  <section class="app-card flex flex-col p-5" aria-labelledby="settings-processing">
+    <h3 id="settings-processing" class="m-0 mb-2 text-md font-semibold">
+      {{ 'settings.processing' | transloco }}
+    </h3>
+    @for (row of processingToggles; track row.key) {
+      <div class="flex items-start justify-between gap-4 border-b border-app-border py-3">
+        <div class="app-field">
+          <label class="app-field-label" [for]="'pref-' + row.key">{{
+            row.label | transloco
+          }}</label>
+          <p class="app-field-hint">{{ row.hint | transloco }}</p>
+        </div>
+        <p-toggleswitch
+          class="shrink-0"
+          [inputId]="'pref-' + row.key"
+          [ngModel]="isOn(row.key)"
+          (ngModelChange)="toggle(row.key, $event)"
+        />
+      </div>
+    }
+    <div class="app-field pt-3">
+      <label class="app-field-label" for="pref-concurrency">{{
+        'settings.concurrency' | transloco
+      }}</label>
+      <p-select
+        inputId="pref-concurrency"
+        [options]="concurrencyOptions()"
+        optionLabel="label"
+        optionValue="value"
+        [ngModel]="s.imageConcurrency"
+        (ngModelChange)="preferences.update({ imageConcurrency: $event })"
+        class="w-full sm:w-64"
+      />
+      <p class="app-field-hint">{{ 'settings.concurrencyHint' | transloco }}</p>
+    </div>
+  </section>
+
+  <section class="app-card flex flex-col gap-4 self-start p-5" aria-labelledby="settings-files">
+    <h3 id="settings-files" class="m-0 text-md font-semibold">
+      {{ 'settings.files' | transloco }}
+    </h3>
+    <div class="app-field">
+      <label class="app-field-label" for="pref-suffix">{{ 'settings.suffix' | transloco }}</label>
+      <input
+        pInputText
+        id="pref-suffix"
+        class="w-full sm:w-64"
+        maxlength="40"
+        autocomplete="off"
+        spellcheck="false"
+        [ngModel]="s.fileSuffix"
+        (ngModelChange)="setSuffix($event)"
+      />
+      <p class="app-field-hint">
+        {{ 'settings.suffixHint' | transloco }} <code>{{ suffixExample() }}</code>
+      </p>
+    </div>
+    <div class="flex items-start justify-between gap-4">
+      <div class="app-field">
+        <label class="app-field-label" for="pref-confirm">{{
+          'settings.confirmClear' | transloco
+        }}</label>
+        <p class="app-field-hint">{{ 'settings.confirmClearHint' | transloco }}</p>
+      </div>
+      <p-toggleswitch
+        class="shrink-0"
+        inputId="pref-confirm"
+        [ngModel]="s.confirmClear"
+        (ngModelChange)="preferences.update({ confirmClear: $event })"
+      />
+    </div>
+  </section>
+</div>

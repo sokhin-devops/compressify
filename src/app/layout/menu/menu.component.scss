@@ -1,0 +1,49 @@
+@use 'typography' as type;
+
+:host {
+  display: block;
+}
+
+.menu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+:host(.is-horizontal) {
+  height: 100%;
+
+  .menu-list {
+    display: flex;
+    align-items: stretch;
+    height: 100%;
+  }
+}
+
+:host(.is-vertical) .menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+// Section heading, separated from the section above by a thin rule.
+.menu-group {
+  margin: 0.625rem 0 0.25rem;
+  padding: 0.75rem 0.75rem 0.25rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  @include type.overline;
+
+  &:first-child {
+    margin-top: 0;
+    padding-top: 0.25rem;
+    border-top: 0;
+  }
+}
+
+// Collapsed sidebar: sections are separated by a short rule instead.
+.menu-divider {
+  margin: 0.5rem 0.75rem;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+}

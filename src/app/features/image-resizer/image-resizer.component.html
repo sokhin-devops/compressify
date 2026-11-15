@@ -1,0 +1,127 @@
+@let s = settings();
+<app-media-workspace
+  [queue]="store.queue"
+  accept="image/*"
+  dropTitle="resize.dropTitle"
+  dropHint="resize.dropHint"
+  outputLabel="summary.resized"
+  zipName="compressify-resized.zip"
+  [showSavings]="false"
+>
+  <app-settings-panel settings (reset)="store.reset()">
+    <div class="app-field">
+      <span class="app-field-label" id="resize-mode-label">{{ 'resize.mode' | transloco }}</span>
+      <p-selectbutton
+        [options]="modes"
+        optionValue="value"
+        [allowEmpty]="false"
+        [fluid]="true"
+        ariaLabelledBy="resize-mode-label"
+        [ngModel]="s.mode"
+        (ngModelChange)="setMode($event)"
+      >
+        <ng-template #item let-option>
+          <i [class]="option.icon" aria-hidden="true"></i>
+          <span>{{ option.label | transloco }}</span>
+        </ng-template>
+      </p-selectbutton>
+      <p class="app-field-hint">{{ modeHint() | transloco }}</p>
+    </div>
+
+    @if (s.mode === 'percent') {
+      <app-slider-field
+        [label]="'resize.scale' | transloco"
+        [value]="s.percent"
+        (valueChange)="store.update({ percent: $event })"
+        [min]="5"
+        [max]="200"
+        suffix="%"
+      />
+    } @else {
+      <div class="app-field">
+        <span class="app-field-label" id="resize-presets-label">{{
+          'resize.presets' | transloco
+        }}</span>
+        <div class="flex flex-wrap gap-1.5" role="group" aria-labelledby="resize-presets-label">
+          @for (preset of sizePresets; track preset.label) {
+            <p-button
+              [label]="(preset.label | transloco) + ' · ' + preset.width + '×' + preset.height"
+              size="small"
+              [outlined]="!isPresetActive(preset)"
+              [severity]="isPresetActive(preset) ? 'primary' : 'secondary'"
+              (onClick)="applyPreset(preset)"
+            />
+          }
+        </div>
+      </div>
+
+      <div class="flex items-end gap-2">
+        <div class="app-field flex-1">
+          <label class="app-field-label" for="resize-width">{{ 'resize.width' | transloco }}</label>
+          <p-inputnumber
+            inputId="resize-width"
+            [ngModel]="s.width"
+            (ngModelChange)="store.update({ width: $event })"
+            [min]="1"
+            [max]="16384"
+            [useGrouping]="false"
+            suffix=" px"
+            [placeholder]="'resize.auto' | transloco"
+            [fluid]="true"
+          />
+        </div>
+        <p-button
+          icon="pi pi-arrow-right-arrow-left"
+          severity="secondary"
+          [text]="true"
+          [ariaLabel]="'resize.swap' | transloco"
+          [pTooltip]="'resize.swap' | transloco"
+          tooltipPosition="top"
+          (onClick)="swap()"
+        />
+        <div class="app-field flex-1">
+          <label class="app-field-label" for="resize-height">{{
+            'resize.height' | transloco
+          }}</label>
+          <p-inputnumber
+            inputId="resize-height"
+            [ngModel]="s.height"
+            (ngModelChange)="store.update({ height: $event })"
+            [min]="1"
+            [max]="16384"
+            [useGrouping]="false"
+            suffix=" px"
+            [placeholder]="'resize.auto' | transloco"
+            [fluid]="true"
+          />
+        </div>
+      </div>
+      @if (coverIncomplete()) {
+        <p class="app-field-hint -mt-2">{{ 'resize.coverNeedsBoth' | transloco }}</p>
+      }
+
+      <div class="flex items-center justify-between gap-3">
+        <label for="resize-upscale" class="app-field-label">{{
+          'resize.upscale' | transloco
+        }}</label>
+        <p-toggleswitch
+          class="shrink-0"
+          inputId="resize-upscale"
+          [ngModel]="s.allowUpscale"
+          (ngModelChange)="store.update({ allowUpscale: $event })"
+        />
+      </div>
+    }
+
+    <app-image-format-select [value]="s.format" (valueChange)="store.update({ format: $event })" />
+
+    <app-slider-field
+      [label]="'imageCompress.quality' | transloco"
+      [value]="s.quality"
+      (valueChange)="store.update({ quality: $event })"
+      [min]="10"
+      [max]="100"
+      suffix="%"
+    />
+  </app-settings-panel>
+</app-media-workspace>

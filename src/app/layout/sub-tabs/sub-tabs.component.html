@@ -1,0 +1,21 @@
+@if (tabs().length > 0) {
+  <nav class="sub-tabs" [attr.aria-label]="'layout.subNav' | transloco">
+    <ul>
+      @for (tab of tabs(); track tab.route) {
+        <li>
+          <a
+            class="sub-tab"
+            [routerLink]="tab.route"
+            routerLinkActive="is-active"
+            ariaCurrentWhenActive="page"
+          >
+            @if (tab.icon) {
+              <i [class]="tab.icon" aria-hidden="true"></i>
+            }
+            <span>{{ tab.label | transloco }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nav>
+}

@@ -1,0 +1,73 @@
+// PrimeNG deep overrides. Keep this file small: colours come from the preset
+// (_primeng-theme.ts), so only layout-specific tweaks live here.
+
+// Header popup menus (organisation, language). Colours come from the menu's
+// `dt` tokens in app-header; these rules attach the panel flush under the
+// header bar and mark the current entry like the menu bar's dropdown.
+.p-menu.app-header-menu {
+  overflow: hidden;
+  // The trigger is centred in the bar; push the panel down to the bar's edge.
+  margin-top: calc((var(--header-height) - var(--header-control-size)) / 2);
+
+  .p-menu-item.is-current > .p-menu-item-content {
+    background: var(--color-header-active);
+  }
+}
+
+// Tables. The header row's colours and type come from the preset (datatable
+// tokens); these only handle spacing and number alignment.
+app-data-table {
+  // One line per cell keeps every row the same compact height; narrow
+  // screens scroll the table sideways instead of wrapping.
+  .p-datatable-thead > tr > th,
+  .p-datatable-tbody > tr > td {
+    white-space: nowrap;
+  }
+
+  // Space between a column title and its sort icon.
+  .p-datatable-sort-icon {
+    margin-inline-start: 0.375rem;
+    vertical-align: -0.125em;
+  }
+
+  // Digits line up in right-aligned number columns.
+  .p-datatable-tbody > tr > td.text-right {
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Loading: a light veil over the rows (not the dark dialog mask) with the
+  // app loader (#loadingicon template) in the middle.
+  .p-datatable-mask.p-overlay-mask {
+    background: color-mix(in srgb, var(--color-surface) 65%, transparent);
+  }
+
+  .p-datatable-loading-icon {
+    display: contents;
+  }
+
+  // While the first page loads there are no rows yet: keep room for the loader.
+  .p-datatable-loading .p-datatable-table-container {
+    min-height: 12rem;
+  }
+}
+
+// Dialogs (p-dialog, p-confirmdialog), styled like the localize app: a 50px
+// header band in a light grey, separated from the content by a border.
+// Padding and type come from the preset (dialog tokens).
+.p-dialog {
+  overflow: hidden;
+
+  .p-dialog-header {
+    min-height: 3.125rem;
+    background: color-mix(in srgb, var(--color-bg) 50%, var(--color-surface));
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .p-dialog-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-text-secondary);
+  }
+}

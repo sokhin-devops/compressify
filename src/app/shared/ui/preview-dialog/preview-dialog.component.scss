@@ -1,0 +1,98 @@
+@use 'typography' as type;
+
+.side-by-side {
+  display: grid;
+  gap: 1rem;
+
+  @media (min-width: 768px) {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  figure {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+  }
+
+  figcaption {
+    color: var(--color-text-secondary);
+    @include type.text(sm);
+    @include type.weight(medium);
+  }
+
+  img,
+  video {
+    width: 100%;
+    max-height: 60vh;
+    object-fit: contain;
+    border-radius: var(--radius-control);
+    background: repeating-conic-gradient(var(--color-bg) 0% 25%, var(--color-surface) 0% 50%) 50% /
+      16px 16px;
+  }
+
+  video {
+    background: #000000;
+  }
+}
+
+.media-note {
+  margin: 0;
+  color: var(--color-muted);
+  @include type.text(xs);
+}
+
+.audio-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 12rem;
+  border-radius: var(--radius-control);
+  background: var(--color-bg);
+  color: var(--color-primary-strong);
+
+  > i {
+    font-size: 2rem;
+  }
+
+  audio {
+    width: min(100%, 22rem);
+  }
+}
+
+// Numbers first, so they are visible without scrolling; the view switch on the right.
+.preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 0;
+
+  dt {
+    color: var(--color-muted);
+    @include type.text(xs);
+  }
+
+  dd {
+    margin: 0;
+    @include type.weight(semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .is-good {
+    color: var(--color-primary-strong);
+  }
+}

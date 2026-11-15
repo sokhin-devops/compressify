@@ -1,0 +1,151 @@
+<header class="app-header">
+  <div class="header-start">
+    @if (showMenuButton()) {
+      <button
+        type="button"
+        class="header-action is-icon"
+        [attr.aria-label]="menuButtonLabel() | transloco"
+        [attr.aria-expanded]="menuButtonExpanded()"
+        [attr.aria-controls]="layout.isDesktop() ? 'app-sidebar' : null"
+        [pTooltip]="menuButtonLabel() | transloco"
+        tooltipPosition="bottom"
+        (click)="onMenuButton()"
+      >
+        <i class="pi pi-bars" aria-hidden="true"></i>
+      </button>
+    }
+    <div class="header-logo">
+      <ng-content select="[logo]" />
+    </div>
+  </div>
+
+  @if (showMenuInHeader()) {
+    <nav class="header-nav" [attr.aria-label]="'header.mainNav' | transloco">
+      <app-menu [items]="items()" orientation="horizontal" [showIcons]="false" />
+    </nav>
+  }
+
+  <div class="header-actions">
+    <ng-content select="[headerActions]" />
+
+    <!-- Local-processing badge: a constant reminder that files stay on the device -->
+    <span
+      class="header-private"
+      [pTooltip]="'header.privateHint' | transloco"
+      tooltipPosition="bottom"
+    >
+      <i class="pi pi-lock" aria-hidden="true"></i>
+      <span>{{ 'header.private' | transloco }}</span>
+    </span>
+
+    <span class="header-divider" aria-hidden="true"></span>
+
+    <!-- Processing activity across all tools -->
+    <button
+      type="button"
+      class="header-action is-icon"
+      aria-haspopup="dialog"
+      [class.is-open]="activityOpen()"
+      [attr.aria-expanded]="activityOpen()"
+      [attr.aria-label]="
+        activity.count() > 0
+          ? ('header.activityCount' | transloco: { count: activity.count() })
+          : ('header.activity' | transloco)
+      "
+      [pTooltip]="'header.activity' | transloco"
+      tooltipPosition="bottom"
+      (click)="activityPopover.toggle($event)"
+    >
+      <i
+        class="pi"
+        [class.pi-bolt]="!busy()"
+        [class.pi-spinner]="busy()"
+        [class.pi-spin]="busy()"
+        aria-hidden="true"
+      ></i>
+      @if (activity.count() > 0) {
+        <span class="header-badge" aria-hidden="true">{{ activity.count() }}</span>
+      }
+    </button>
+    <p-popover
+      #activityPopover
+      [style]="popoverStyle()"
+      [ariaLabel]="'header.activity' | transloco"
+      (onShow)="activityOpen.set(true)"
+      (onHide)="activityOpen.set(false)"
+    >
+      <app-activity-panel (navigated)="activityPopover.hide()" />
+    </p-popover>
+
+    <!-- Language toggle (only when the app offers more than one): one click switches -->
+    @if (language.languages.length > 1) {
+      <div class="lang-toggle" role="group" [attr.aria-label]="'header.language' | transloco">
+        @for (option of language.languages; track option.code) {
+          @let active = option.code === language.current();
+          <button
+            type="button"
+            class="lang-option"
+            [class.is-active]="active"
+            [attr.aria-pressed]="active"
+            [attr.aria-label]="option.name"
+            [attr.lang]="option.code"
+            [pTooltip]="option.name"
+            tooltipPosition="bottom"
+            (click)="language.use(option.code)"
+          >
+            {{ option.short }}
+          </button>
+        }
+      </div>
+    }
+
+    <!-- Theme customizer: local development only (APP_OPTIONS.themeCustomizer) -->
+    @if (themeCustomizer) {
+      <button
+        type="button"
+        class="header-action is-icon"
+        aria-haspopup="dialog"
+        [class.is-open]="themeOpen()"
+        [attr.aria-expanded]="themeOpen()"
+        [attr.aria-label]="'header.theme' | transloco"
+        [pTooltip]="'header.theme' | transloco"
+        tooltipPosition="bottom"
+        (click)="themePopover.toggle($event)"
+      >
+        <i class="pi pi-palette" aria-hidden="true"></i>
+      </button>
+      <p-popover
+        #themePopover
+        [style]="popoverStyle()"
+        [ariaLabel]="'header.theme' | transloco"
+        (onShow)="themeOpen.set(true)"
+        (onHide)="themeOpen.set(false)"
+      >
+        <!-- Lazy chunk: the colour picker is only needed once the popover opens. -->
+        @defer {
+          <app-theme-customizer />
+        } @loading {
+          <div class="grid h-24 place-items-center text-app-muted">
+            <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+          </div>
+        }
+      </p-popover>
+    }
+
+    <!-- Settings: always the last item -->
+    @if (canOpenSettings()) {
+      <button
+        type="button"
+        class="header-action is-icon"
+        [class.is-active]="settingsActive()"
+        [attr.aria-current]="settingsActive() ? 'page' : null"
+        [attr.aria-label]="'header.settings' | transloco"
+        [pTooltip]="'header.settings' | transloco"
+        tooltipPosition="bottom"
+        (click)="openSettings()"
+      >
+        <i class="pi pi-cog" aria-hidden="true"></i>
+      </button>
+    }
+  </div>
+</header>

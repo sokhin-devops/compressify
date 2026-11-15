@@ -1,0 +1,131 @@
+<div class="workspace">
+  <aside class="workspace-aside" [attr.aria-label]="'workspace.settings' | transloco">
+    <ng-content select="[settings]" />
+  </aside>
+
+  <div class="workspace-main">
+    <app-file-dropzone
+      [accept]="accept()"
+      [title]="(hasJobs() ? 'dropzone.addMore' : dropTitle()) | transloco"
+      [hint]="dropHint() | transloco"
+      [compact]="hasJobs()"
+      (files)="onFiles($event)"
+    />
+
+    @if (hasJobs()) {
+      @let s = summary();
+      <app-page-toolbar>
+        <ng-container left>
+          @if (s.queued > 0 && !running()) {
+            <p-button
+              [label]="'workspace.start' | transloco: { count: s.queued }"
+              icon="pi pi-play"
+              (onClick)="start()"
+            />
+          }
+          @if (running() && s.queued > 0) {
+            <p-button
+              [label]="'workspace.pause' | transloco"
+              icon="pi pi-pause"
+              severity="secondary"
+              [outlined]="true"
+              (onClick)="pause()"
+            />
+          }
+          @if (s.processing > 0) {
+            <p-button
+              [label]="'workspace.cancelAll' | transloco"
+              icon="pi pi-stop-circle"
+              severity="secondary"
+              [text]="true"
+              (onClick)="cancelAll()"
+            />
+          }
+          @if (staleCount() > 0) {
+            <p-button
+              [label]="
+                (queue().outdatedCount() > 0 ? 'workspace.applySettings' : 'workspace.retryFailed')
+                  | transloco: { count: staleCount() }
+              "
+              icon="pi pi-refresh"
+              severity="secondary"
+              [outlined]="true"
+              [pTooltip]="'workspace.applySettingsHint' | transloco"
+              tooltipPosition="bottom"
+              (onClick)="reprocess()"
+            />
+          }
+        </ng-container>
+        <ng-container actions>
+          @if (s.done > 0) {
+            <p-button
+              [label]="
+                (s.done > 1 ? 'workspace.downloadAll' : 'workspace.download')
+                  | transloco: { count: s.done }
+              "
+              icon="pi pi-download"
+              [loading]="zipping()"
+              (onClick)="downloadAll()"
+            />
+          }
+          <p-button
+            [label]="'workspace.clear' | transloco"
+            icon="pi pi-trash"
+            severity="secondary"
+            [text]="true"
+            (onClick)="clearAll()"
+          />
+        </ng-container>
+      </app-page-toolbar>
+
+      <app-savings-summary
+        [summary]="s"
+        [showSavings]="showSavings()"
+        [outputLabel]="outputLabel()"
+      />
+
+      <section class="app-card" [attr.aria-label]="'job.listLabel' | transloco">
+        <app-job-list
+          [jobs]="jobs()"
+          [optionsKey]="optionsKey()"
+          [showSavings]="showSavings()"
+          (preview)="previewJob.set($event)"
+          (download)="download($event)"
+          (retry)="queue().retry($event.id)"
+          (cancel)="queue().cancel($event.id)"
+          (remove)="remove($event)"
+        />
+      </section>
+    } @else {
+      <ul class="app-card benefits" role="list">
+        <li>
+          <span class="benefit-icon" aria-hidden="true"><i class="pi pi-lock"></i></span>
+          <span>
+            <strong>{{ 'workspace.privateTitle' | transloco }}</strong>
+            {{ 'workspace.privateText' | transloco }}
+          </span>
+        </li>
+        <li>
+          <span class="benefit-icon" aria-hidden="true"><i class="pi pi-bolt"></i></span>
+          <span>
+            <strong>{{ 'workspace.fastTitle' | transloco }}</strong>
+            {{ 'workspace.fastText' | transloco }}
+          </span>
+        </li>
+        <li>
+          <span class="benefit-icon" aria-hidden="true"><i class="pi pi-heart"></i></span>
+          <span>
+            <strong>{{ 'workspace.freeTitle' | transloco }}</strong>
+            {{ 'workspace.freeText' | transloco }}
+          </span>
+        </li>
+      </ul>
+    }
+  </div>
+</div>
+
+<app-preview-dialog
+  [(job)]="previewJob"
+  [afterLabel]="outputLabel()"
+  (download)="download($event)"
+/>

@@ -1,0 +1,37 @@
+<button type="button" class="skip-link" (click)="skipToContent()">
+  {{ 'layout.skipToContent' | transloco }}
+</button>
+
+@if (!fullscreen()) {
+  <app-header [items]="menu.main()">
+    <ng-content select="[logo]" ngProjectAs="[logo]" />
+    <ng-content select="[headerActions]" ngProjectAs="[headerActions]" />
+  </app-header>
+}
+
+<div class="shell-body">
+  @if (showSidebar()) {
+    <app-sidebar [items]="menu.main()" />
+  }
+
+  <main #main id="main-content" class="shell-main" tabindex="-1">
+    @if (!fullscreen()) {
+      <app-sub-tabs />
+      <app-breadcrumb />
+    }
+    <h1 class="sr-only">{{ page.meta().title ?? 'app.name' | transloco }}</h1>
+    <div class="shell-content">
+      <router-outlet />
+    </div>
+  </main>
+</div>
+
+@if (!fullscreen()) {
+  <app-mobile-nav [items]="menu.main()" />
+}
+
+<p-toast
+  position="top-right"
+  [breakpoints]="{ '575px': { width: 'calc(100vw - 1rem)', right: '0.5rem', left: '0.5rem' } }"
+/>
+<app-confirm-delete />

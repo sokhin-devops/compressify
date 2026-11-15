@@ -1,0 +1,260 @@
+@use 'nav';
+@use 'typography' as type;
+
+:host {
+  display: block;
+  position: relative;
+}
+
+.menu-link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.menu-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.menu-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.menu-chevron {
+  font-size: 0.75rem;
+  margin-left: auto;
+  transition: transform 200ms ease;
+}
+
+.menu-link.is-open .menu-chevron {
+  transform: rotate(180deg);
+}
+
+.menu-badge {
+  margin-left: auto;
+  min-width: 1.25rem;
+  padding: 0 0.375rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  @include type.text(2xs);
+  @include type.weight(semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+// ---- Top level in the header bar ----------------------------------------
+// Labels only; the open or active item gets a darker band.
+:host(.is-horizontal) {
+  height: 100%;
+
+  > .menu-link {
+    position: relative;
+    height: 100%;
+    gap: 0.25rem;
+    padding: 0 1rem;
+    color: var(--color-header-text);
+    @include type.text(base);
+    // Semibold renders as Arial bold, like the main app's navbar.
+    @include type.weight(semibold);
+    transition: background-color 120ms ease;
+
+    .menu-chevron {
+      margin-left: 0;
+      font-size: 0.8rem;
+    }
+
+    &:hover {
+      background: var(--color-header-hover);
+    }
+
+    &.is-open,
+    &.is-active {
+      background: var(--color-header-active);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-header-text);
+      outline-offset: -4px;
+    }
+
+    // Light underline marks the current section only; an open dropdown just
+    // gets the darker band, so two items never look selected at once.
+    &.is-active::after {
+      content: '';
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: color-mix(in srgb, var(--color-header-text) 80%, transparent);
+    }
+  }
+}
+
+// ---- Sidebar, drawer and flyout entries (shared nav item look) -------------
+:host(.is-vertical) > .menu-link {
+  @include nav.item;
+
+  > .menu-icon {
+    @include nav.icon;
+  }
+
+  > .menu-chevron {
+    color: var(--color-muted);
+  }
+
+  // Current page.
+  &.is-active:not(button) {
+    @include nav.active;
+  }
+
+  // Parent of the current page: darker label and a primary icon; the child
+  // below carries the highlight.
+  &.is-active:is(button) {
+    color: var(--color-text);
+
+    > .menu-icon {
+      color: var(--color-primary-strong);
+    }
+  }
+}
+
+// Children in the accordion: indented to the parent's label, no icons, and a
+// tree guide under the parent's icon. The active child's accent sits on the guide.
+:host(.is-vertical.is-indented) > .menu-link {
+  width: calc(100% - #{nav.$child-offset});
+  margin-left: nav.$child-offset;
+
+  &.is-active::before {
+    // Centred on the 1px guide line (which sits under the parent's icon).
+    left: calc(#{nav.$guide-x} - #{nav.$child-offset} - 1px);
+    top: 0.5rem;
+    bottom: 0.5rem;
+    border-radius: 3px;
+  }
+}
+
+// Collapsed sidebar: icon-only squares. A parent of the current page gets the
+// full highlight because its children are hidden.
+:host(.is-vertical.is-collapsed) > .menu-link {
+  justify-content: center;
+  width: nav.$item-height;
+  margin: 0 auto;
+  padding: 0;
+
+  &.is-active:is(button) {
+    @include nav.active;
+  }
+}
+
+// ---- Entries inside the header dropdown (after the vertical rules they override)
+:host(.is-header-item) > .menu-link {
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-header-text);
+  @include type.weight(semibold);
+
+  &::before {
+    content: none;
+  }
+
+  &:hover,
+  &.is-active,
+  &.is-active:not(button) {
+    background: var(--color-header-active);
+    color: var(--color-header-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-header-text);
+    outline-offset: -3px;
+  }
+}
+
+// ---- Submenus ---------------------------------------------------------
+.submenu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+// Accordion: height animates between 0 and auto via grid rows.
+.submenu-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms ease;
+
+  &.is-open {
+    grid-template-rows: 1fr;
+  }
+
+  > .submenu {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+.submenu.is-inline {
+  position: relative;
+  padding: 2px 0;
+
+  // Tree guide under the parent's icon.
+  &::before {
+    content: '';
+    position: absolute;
+    left: nav.$guide-x;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    width: 1px;
+    background: var(--color-border);
+  }
+}
+
+.submenu.is-floating {
+  position: absolute;
+  z-index: 50;
+  min-width: 13rem;
+  padding: 0.375rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  box-shadow: 0 10px 24px rgb(16 24 40 / 0.14);
+}
+
+// Header dropdown: same colour as the bar, attached flush under it.
+.submenu.is-header-dropdown {
+  top: 100%;
+  left: 0;
+  gap: 0;
+  min-width: 12.5rem;
+  margin: 0;
+  padding: 0;
+  background: var(--color-header-bg);
+  border: 0;
+  border-radius: 0 0 var(--radius-control) var(--radius-control);
+  box-shadow: 0 8px 20px rgb(16 24 40 / 0.18);
+  overflow: hidden;
+}
+
+// Flyout to the right of the collapsed sidebar (nav padding + 8px gap).
+:host(.is-collapsed) > .submenu.is-floating {
+  top: 0;
+  left: calc(100% + 1.25rem);
+}

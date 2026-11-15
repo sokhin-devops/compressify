@@ -1,0 +1,29 @@
+// Fills the shell body's height (the shell itself does not scroll).
+:host {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: var(--sidebar-width);
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+  transition: width 200ms ease;
+  // Keeps the collapsed-mode flyout above the content area.
+  position: relative;
+  z-index: 30;
+}
+
+:host(.is-collapsed) {
+  width: var(--sidebar-collapsed-width);
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 0.75rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+// Flyout submenus must not be clipped while collapsed.
+:host(.is-collapsed) .sidebar-nav {
+  overflow: visible;
+}

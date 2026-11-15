@@ -1,0 +1,75 @@
+@use 'typography' as type;
+
+:host {
+  display: block;
+}
+
+// One column on small screens (settings first); files left and settings right from xl.
+.workspace {
+  display: grid;
+  gap: var(--content-gap);
+
+  @media (min-width: 1200px) {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    align-items: start;
+  }
+}
+
+.workspace-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+  min-width: 0;
+
+  @media (min-width: 1200px) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.workspace-aside {
+  min-width: 0;
+
+  @media (min-width: 1200px) {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 0;
+  }
+}
+
+.benefits {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem;
+  list-style: none;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  li {
+    display: flex;
+    gap: 0.75rem;
+    color: var(--color-text-secondary);
+    @include type.text(sm);
+  }
+
+  strong {
+    display: block;
+    color: var(--color-text);
+    @include type.weight(semibold);
+  }
+}
+
+.benefit-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--color-primary-50);
+  color: var(--color-primary-strong);
+}

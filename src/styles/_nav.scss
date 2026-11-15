@@ -1,0 +1,85 @@
+// Shared look for vertical navigation entries: the sidebar, the mobile drawer,
+// the collapsed-sidebar flyout, the settings menu and the Collapse button.
+//
+//   @use 'nav';
+//   .link { @include nav.item; }
+//   .link > i { @include nav.icon; }
+//   .link.is-active { @include nav.active; }
+@use 'sass:math';
+@use 'typography' as type;
+
+$item-height: 2.5rem;
+$item-padding-x: 0.75rem;
+$icon-box: 1.25rem;
+$icon-gap: 0.75rem;
+
+// Children start where their parent's label starts.
+$child-offset: $icon-box + $icon-gap; // 2rem from the parent's padding edge
+// The tree guide runs under the parent's icon.
+$guide-x: $item-padding-x + math.div($icon-box, 2);
+
+@mixin item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: $icon-gap;
+  width: 100%;
+  min-height: $item-height;
+  padding: 0 $item-padding-x;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-text-secondary);
+  font: inherit;
+  @include type.text(base);
+  @include type.weight(medium);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+
+  &:hover {
+    background: var(--color-nav-hover);
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-strong);
+    outline-offset: -2px;
+  }
+}
+
+/// Fixed-width icon column so every label starts on the same line.
+@mixin icon {
+  flex: none;
+  width: $icon-box;
+  font-size: 1rem;
+  text-align: center;
+  color: var(--color-muted);
+  transition: color 150ms ease;
+}
+
+/// Current page: soft primary background, strong primary text and a short
+/// accent bar on the left (the side layout's version of the header underline).
+@mixin active($icon-selector: '> .pi, > .menu-icon') {
+  background: var(--color-primary-50);
+  color: var(--color-primary-strong);
+
+  #{$icon-selector} {
+    color: var(--color-primary-strong);
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.625rem;
+    bottom: 0.625rem;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--color-primary);
+  }
+}

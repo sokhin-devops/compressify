@@ -1,0 +1,43 @@
+@use 'typography' as type;
+
+:host {
+  display: block;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 1rem;
+  border-radius: var(--radius-card);
+}
+
+.stat-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.stat-label {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-secondary);
+  @include type.text(xs);
+  @include type.weight(medium);
+}
+
+.stat-value {
+  margin: 0.125rem 0 0;
+  color: var(--color-text);
+  @include type.heading(xl);
+  font-variant-numeric: tabular-nums;
+}

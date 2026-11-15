@@ -1,0 +1,59 @@
+@use 'typography' as type;
+
+:host {
+  display: block;
+}
+
+.sub-tabs {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  ul {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    // The first tab's icon lines up with the shell gutter (tabs have 0.75rem padding).
+    padding: 0 calc(var(--shell-gutter) - 0.75rem);
+    list-style: none;
+  }
+}
+
+.sub-tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2.5rem;
+  padding: 0 0.75rem;
+  color: var(--color-muted);
+  @include type.text(sm);
+  @include type.weight(medium);
+  text-decoration: none;
+  white-space: nowrap;
+
+  i {
+    font-size: 0.875rem;
+  }
+
+  &:hover {
+    color: var(--color-text);
+  }
+
+  // Colour and underline only, so tabs keep their width when selected.
+  &.is-active {
+    color: var(--color-text);
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      right: 0.5rem;
+      bottom: 0;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--color-primary);
+    }
+  }
+}

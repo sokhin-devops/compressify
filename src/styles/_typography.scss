@@ -1,0 +1,32 @@
+// Typography helpers. Use from any component stylesheet:
+//
+//   @use 'typography' as type;
+//   .title { @include type.text(md); @include type.weight(semibold); }
+//
+// Steps: 2xs, xs, sm, base, md, lg, xl, 2xl (see _tokens.scss).
+
+/// Font size with its matching line height from the type scale.
+@mixin text($step) {
+  font-size: var(--font-size-#{$step});
+  line-height: var(--line-height-#{$step});
+}
+
+/// regular | medium | semibold
+@mixin weight($name) {
+  font-weight: var(--font-weight-#{$name});
+}
+
+/// Headings at lg and above: semibold with slightly tighter tracking.
+@mixin heading($step) {
+  @include text($step);
+  @include weight(semibold);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+/// Small uppercase label (menu group headings). 12px so Khmer stays legible.
+@mixin overline {
+  @include text(xs);
+  @include weight(semibold);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+}

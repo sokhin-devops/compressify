@@ -1,0 +1,123 @@
+<p-dialog
+  [visible]="visible()"
+  (visibleChange)="onVisibleChange($event)"
+  [header]="job()?.file?.name ?? ''"
+  [modal]="true"
+  [dismissableMask]="true"
+  [maximizable]="true"
+  [draggable]="false"
+  [style]="{ width: 'min(72rem, 96vw)' }"
+  [breakpoints]="{ '767px': '100vw' }"
+  [closeAriaLabel]="'common.close' | transloco"
+>
+  @if (job(); as current) {
+    @if (current.result; as result) {
+      <div class="preview-bar">
+        <dl class="metrics">
+          <div>
+            <dt>{{ 'preview.original' | transloco }}</dt>
+            <dd>{{ current.file.size | fileSize }}</dd>
+          </div>
+          <div>
+            <dt>{{ afterLabel() | transloco }}</dt>
+            <dd>{{ result.size | fileSize }}</dd>
+          </div>
+          <div>
+            <dt>{{ (savedPercent() >= 0 ? 'preview.saved' : 'preview.grew') | transloco }}</dt>
+            <dd [class.is-good]="savedPercent() > 0">
+              {{ savedPercent() < 0 ? -savedPercent() : savedPercent() }}%
+            </dd>
+          </div>
+          @if (current.info.width && current.info.height) {
+            <div>
+              <dt>{{ 'preview.dimensions' | transloco }}</dt>
+              <dd>
+                {{ current.info.width }}×{{ current.info.height }}
+                @if (
+                  result.width &&
+                  (result.width !== current.info.width || result.height !== current.info.height)
+                ) {
+                  → {{ result.width }}×{{ result.height }}
+                }
+              </dd>
+            </div>
+          }
+          <div>
+            <dt>{{ 'preview.time' | transloco }}</dt>
+            <dd>{{ (result.elapsedMs / 1000).toFixed(1) }} s</dd>
+          </div>
+        </dl>
+        @if (canSlide()) {
+          <p-selectbutton
+            [options]="views"
+            optionValue="value"
+            [allowEmpty]="false"
+            [ngModel]="view()"
+            (ngModelChange)="view.set($event)"
+            [ariaLabel]="'preview.view' | transloco"
+          >
+            <ng-template #item let-option>
+              <i [class]="option.icon" aria-hidden="true"></i>
+              <span>{{ option.label | transloco }}</span>
+            </ng-template>
+          </p-selectbutton>
+        }
+      </div>
+
+      @if (canSlide() && view() === 'slider') {
+        <app-compare-slider
+          [before]="current.sourceUrl"
+          [after]="result.url"
+          [beforeLabel]="'preview.original' | transloco"
+          [afterLabel]="afterLabel() | transloco"
+          [sliderLabel]="'preview.sliderLabel' | transloco"
+          [width]="current.info.width"
+          [height]="current.info.height"
+        />
+      } @else {
+        <div class="side-by-side">
+          <figure>
+            <figcaption>
+              {{ 'preview.original' | transloco }} · {{ current.file.size | fileSize }}
+            </figcaption>
+            @if (current.kind === 'image') {
+              <img [src]="current.sourceUrl" [alt]="'preview.original' | transloco" />
+            } @else {
+              <video [src]="current.sourceUrl" controls preload="metadata" playsinline></video>
+              <p class="media-note">{{ 'preview.playbackNote' | transloco }}</p>
+            }
+          </figure>
+          <figure>
+            <figcaption>{{ afterLabel() | transloco }} · {{ result.size | fileSize }}</figcaption>
+            @if (resultIsImage()) {
+              <img [src]="result.url" [alt]="afterLabel() | transloco" />
+            } @else if (resultIsAudio()) {
+              <div class="audio-box">
+                <i class="pi pi-volume-up" aria-hidden="true"></i>
+                <audio [src]="result.url" controls preload="metadata"></audio>
+              </div>
+            } @else {
+              <video [src]="result.url" controls preload="metadata" playsinline></video>
+            }
+          </figure>
+        </div>
+      }
+    }
+  }
+
+  <ng-template #footer>
+    <p-button
+      [label]="'common.close' | transloco"
+      severity="secondary"
+      [outlined]="true"
+      (onClick)="job.set(null)"
+    />
+    @if (job(); as current) {
+      <p-button
+        [label]="'job.downloadShort' | transloco"
+        icon="pi pi-download"
+        (onClick)="download.emit(current)"
+      />
+    }
+  </ng-template>
+</p-dialog>

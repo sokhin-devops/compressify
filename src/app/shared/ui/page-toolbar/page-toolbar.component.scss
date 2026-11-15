@@ -1,0 +1,29 @@
+:host {
+  display: block;
+  flex: none;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.toolbar-left {
+  min-width: 0;
+}
+
+.toolbar-left:empty,
+.toolbar-actions:empty {
+  display: none;
+}

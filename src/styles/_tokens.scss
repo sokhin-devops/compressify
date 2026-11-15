@@ -1,0 +1,138 @@
+// Design tokens: the single source of truth for colours, radius and shadows.
+// SCSS and Tailwind (see tailwind.css @theme) read these variables, and the
+// PrimeNG preset (_primeng-theme.ts) is built from the same values.
+// ThemeService overwrites the primary-* variables at runtime.
+
+:root {
+  // Primary #2a8f06 (runtime-updated by ThemeService; shades from buildPalette)
+  --color-primary: #2a8f06;
+  --color-primary-600: #257e05;
+  --color-primary-50: #eef6eb;
+  // Darkest-enough primary shade for text on white / primary-50 (contrast >= 4.5)
+  --color-primary-strong: #257e05;
+  // Text and icon colour on top of --color-primary (white or dark, picked by contrast)
+  --color-on-primary: #ffffff;
+
+  // Header bar and its dropdowns. --color-header-text follows APP_OPTIONS.headerText
+  // (set by ThemeService); the bands are shades of the primary colour.
+  --color-header-bg: var(--color-primary);
+  --color-header-text: #ffffff;
+  --color-header-hover: color-mix(in srgb, var(--color-primary-600) 55%, var(--color-primary));
+  --color-header-active: var(--color-primary-600);
+
+  // Surfaces and text
+  --color-surface: #ffffff;
+  --color-bg: #f4f6f8;
+  --color-border: #e5e7eb;
+  --color-text: #1f2a37;
+  --color-text-secondary: #4b5563;
+  // Slightly darker than #6b7280 so muted text reaches 4.5:1 on --color-bg too.
+  --color-muted: #646c79;
+  --color-danger: #e5484d;
+
+  // Hover background for navigation entries (sidebar, drawer, settings menu).
+  --color-nav-hover: color-mix(in srgb, var(--color-text) 5%, transparent);
+
+  // Stat card tints
+  --tone-peach: #fde8c8;
+  --tone-teal: #bfe3e6;
+  --tone-lavender: #dcdaf8;
+  --tone-sky: #c9e7fb;
+  --tone-mint: #bdecd0;
+  --tone-pink: #fbe1e4;
+
+  // Typography --------------------------------------------------------------
+  // Same stack as the main client app: system sans-serif for Latin text,
+  // Khmer OS Battambang for Khmer characters (see fonts.css).
+  --font-family-base: sans-serif, 'KhmerOS_battambang';
+  --font-family-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+
+  // Type scale. Use the `text()` mixin (SCSS) or `text-*` classes (Tailwind),
+  // never raw pixel sizes. Line heights are unitless so they scale with the size.
+  --font-size-2xs: 0.6875rem; // 11px  overline labels, bottom bar
+  --font-size-xs: 0.75rem; // 12px  captions, legends, tags, meta
+  --font-size-sm: 0.8125rem; // 13px  secondary text, table headers, breadcrumb, tabs
+  --font-size-base: 0.875rem; // 14px  body, controls, menus, table cells
+  --font-size-md: 1rem; // 16px  card and section titles
+  --font-size-lg: 1.125rem; // 18px  page headings
+  --font-size-xl: 1.375rem; // 22px  stat values
+  --font-size-2xl: 1.75rem; // 28px  display
+
+  --line-height-2xs: calc(16 / 11);
+  --line-height-xs: calc(16 / 12);
+  --line-height-sm: calc(20 / 13);
+  --line-height-base: calc(20 / 14);
+  --line-height-md: calc(24 / 16);
+  --line-height-lg: calc(26 / 18);
+  --line-height-xl: calc(28 / 22);
+  --line-height-2xl: calc(34 / 28);
+
+  // Regular for text, medium for interactive labels, semibold for titles and values.
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  // Headings keep normal tracking with the system sans-serif; caps need a little air.
+  --letter-spacing-tight: 0;
+  --letter-spacing-caps: 0.06em;
+
+  // Shape
+  --radius-card: 10px;
+  --radius-control: 8px;
+  // Cards rely on their border; the shadow is only a hint of lift.
+  --shadow-card: 0 1px 2px rgb(16 24 40 / 0.05);
+
+  // Sizes
+  --header-height: 48px;
+  // Height of buttons in the header bar (icon buttons are square).
+  --header-control-size: 2.25rem;
+  // Left/right gutter shared by the header, breadcrumb and page content, so
+  // everything starts on the same vertical line.
+  --shell-gutter: 1rem;
+  // Space around and between blocks in the content area (cards, toolbar, table).
+  --content-gap: 0.75rem;
+  // Scrollbars (same as the main client app).
+  --scrollbar-size: 10px;
+  --scrollbar-thumb: #ced4da;
+  --scrollbar-thumb-hover: #979797;
+  --sidebar-width: 240px;
+  // Icons centre at 34px, under the header's menu button (16px gutter + 36px / 2).
+  --sidebar-collapsed-width: 68px;
+  --bottom-bar-height: 60px;
+}
+
+// Khmer stacks vowels and subscripts above and below the line, so it needs
+// taller lines than Latin, and no negative tracking.
+:root:lang(km) {
+  --line-height-2xs: 1.6;
+  --line-height-xs: 1.65;
+  --line-height-sm: 1.7;
+  --line-height-base: 1.7;
+  --line-height-md: 1.65;
+  --line-height-lg: 1.6;
+  --line-height-xl: 1.5;
+  --line-height-2xl: 1.45;
+  --letter-spacing-tight: 0;
+  --letter-spacing-caps: 0;
+}
+
+:root.app-dark {
+  --color-surface: #111827;
+  --color-bg: #0b1019;
+  --color-border: #2b3544;
+  --color-text: #f3f4f6;
+  --color-text-secondary: #d1d5db;
+  --color-muted: #9ca3af;
+  --color-danger: #f0686c;
+
+  --tone-peach: color-mix(in srgb, #fde8c8 22%, #111827);
+  --tone-teal: color-mix(in srgb, #bfe3e6 22%, #111827);
+  --tone-lavender: color-mix(in srgb, #dcdaf8 22%, #111827);
+  --tone-sky: color-mix(in srgb, #c9e7fb 22%, #111827);
+  --tone-mint: color-mix(in srgb, #bdecd0 22%, #111827);
+  --tone-pink: color-mix(in srgb, #fbe1e4 22%, #111827);
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+  --scrollbar-thumb: #4b5563;
+  --scrollbar-thumb-hover: #6b7280;
+}
