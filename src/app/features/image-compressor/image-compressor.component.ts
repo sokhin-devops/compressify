@@ -17,6 +17,8 @@ import { ImageCompressorStore } from './image-compressor.store';
  */
 @Component({
   selector: 'app-image-compressor',
+  // Fills the content area on wide screens; the file list and settings scroll inside.
+  host: { class: 'app-page-fill' },
   imports: [
     FormsModule,
     TranslocoPipe,

@@ -22,6 +22,8 @@ import {
 /** Video compressor: H.264/AAC MP4 with presets or custom CRF, size, frame rate, speed and audio. */
 @Component({
   selector: 'app-video-compressor',
+  // Fills the content area on wide screens; the file list and settings scroll inside.
+  host: { class: 'app-page-fill' },
   imports: [
     FormsModule,
     TranslocoPipe,

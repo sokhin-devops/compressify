@@ -27,6 +27,8 @@ const FORMAT_ICONS: Record<ImageFormat, string> = {
 /** Converts images between JPEG, PNG, WebP and (where supported) AVIF. */
 @Component({
   selector: 'app-image-converter',
+  // Fills the content area on wide screens; the file list and settings scroll inside.
+  host: { class: 'app-page-fill' },
   imports: [
     FormsModule,
     TranslocoPipe,

@@ -1,15 +1,22 @@
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
 }
 
-// One column on small screens (settings first); files left and settings right from xl.
+// One column on small screens (settings first), scrolling as one page.
+// From xl: files left and settings right, filling the content area; only the
+// file list and the settings form scroll.
 .workspace {
   display: grid;
   gap: var(--content-gap);
 
   @media (min-width: 1200px) {
+    flex: 1 1 auto;
+    min-height: 0;
     grid-template-columns: minmax(0, 1fr) 22rem;
-    align-items: start;
+    grid-template-rows: minmax(0, 1fr);
   }
 }
 
@@ -22,6 +29,16 @@
   @media (min-width: 1200px) {
     grid-column: 1;
     grid-row: 1;
+    min-height: 0;
+  }
+}
+
+.job-list-card {
+  @media (min-width: 1200px) {
+    flex: 1 1 auto;
+    min-height: 10rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 }
 
@@ -31,7 +48,13 @@
   @media (min-width: 1200px) {
     grid-column: 2;
     grid-row: 1;
-    position: sticky;
-    top: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+
+    > ::ng-deep * {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
   }
 }

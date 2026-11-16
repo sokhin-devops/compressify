@@ -99,6 +99,12 @@ app-data-table {
   }
 }
 
+// Complete: a solid bar, no stripes or motion.
+.p-progressbar-determinate[aria-valuenow='100'] .p-progressbar-value {
+  background-image: none;
+  animation: none;
+}
+
 .p-progressbar-indeterminate .p-progressbar-value {
   position: absolute;
   inset: 0;
@@ -118,6 +124,22 @@ app-data-table {
 @media (prefers-reduced-motion: reduce) {
   .p-progressbar .p-progressbar-value {
     animation: none;
+  }
+}
+
+// Select buttons (segmented controls): each label stays on one line. Buttons
+// share the width by their label length instead of equally, so long labels
+// (e.g. Khmer) do not wrap inside a narrow settings panel.
+.p-selectbutton {
+  .p-togglebutton {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .p-togglebutton-content {
+    justify-content: center;
+    padding-inline: 0.5rem;
+    white-space: nowrap;
   }
 }
 

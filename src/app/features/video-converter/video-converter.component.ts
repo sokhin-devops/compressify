@@ -26,6 +26,8 @@ const GIF_WIDTHS = [320, 480, 640, 800, 1024];
 /** Converts videos to MP4, WebM, MOV, MKV, animated GIF or MP3 audio. */
 @Component({
   selector: 'app-video-converter',
+  // Fills the content area on wide screens; the file list and settings scroll inside.
+  host: { class: 'app-page-fill' },
   imports: [
     FormsModule,
     TranslocoPipe,

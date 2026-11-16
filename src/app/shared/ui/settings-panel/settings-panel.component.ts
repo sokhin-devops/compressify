@@ -31,10 +31,21 @@ let nextPanelId = 0;
     </section>
   `,
   styles: `
+    /* When the parent limits the height (wide tool pages), the card fills it
+       and only the form scrolls under a fixed header. */
     :host {
-      display: block;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .panel {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
     }
     .panel-header {
+      flex: none;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -60,6 +71,10 @@ let nextPanelId = 0;
       display: flex;
       flex-direction: column;
       gap: 1.125rem;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 1rem;
     }
   `,

@@ -32,6 +32,8 @@ const SIZE_PRESETS: SizePreset[] = [
 /** Resizes images to fit a box, fill an exact size (crop) or by percentage. */
 @Component({
   selector: 'app-image-resizer',
+  // Fills the content area on wide screens; the file list and settings scroll inside.
+  host: { class: 'app-page-fill' },
   imports: [
     FormsModule,
     TranslocoPipe,
