@@ -34,7 +34,7 @@ const EMPTY: HistoryState = {
 const RECENT_LIMIT = 12;
 
 /**
- * Totals and recent activity for the dashboard, kept in localStorage.
+ * Totals and recent activity, kept in localStorage.
  * Only metadata (names and sizes) is stored, never file contents.
  */
 @Injectable({ providedIn: 'root' })

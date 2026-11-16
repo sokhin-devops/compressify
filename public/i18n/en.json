@@ -3,7 +3,6 @@
     "name": "Compressify"
   },
   "menu": {
-    "dashboard": "Dashboard",
     "image": "Image",
     "imageCompressor": "Image Compressor",
     "imageConverter": "Image Converter",
@@ -11,7 +10,6 @@
     "video": "Video",
     "videoCompressor": "Video Compressor",
     "videoConverter": "Video Converter",
-    "batch": "Batch Processing",
     "groupTools": "Tools"
   },
   "common": {
@@ -78,24 +76,9 @@
   "tools": {
     "imageCompressText": "Shrink JPEG, PNG and WebP files without visible quality loss.",
     "videoCompressText": "Make videos smaller as H.264 MP4 that plays everywhere.",
-    "batchText": "Compress a mix of images and videos at once and download a ZIP.",
     "imageConvertText": "Convert between JPEG, PNG, WebP and more.",
     "imageResizeText": "Fit, crop or scale images to exact sizes.",
     "videoConvertText": "Turn videos into MP4, WebM, MOV, MKV, GIF or MP3."
-  },
-  "dashboard": {
-    "statFiles": "Files processed",
-    "statSaved": "Space saved",
-    "statAverage": "Average saving",
-    "statKinds": "Images / videos",
-    "tools": "Tools",
-    "recent": "Recent activity",
-    "clearHistory": "Clear history",
-    "clearHistoryMessage": "Reset the totals and the recent activity list? Your files are not affected.",
-    "historyNote": "History is stored on this device only and contains file names and sizes, never file contents.",
-    "noHistory": "Nothing processed yet",
-    "noHistoryText": "Files you compress, convert or resize will be listed here.",
-    "startCompressing": "Compress your first image"
   },
   "dropzone": {
     "browse": "Browse files",
@@ -124,13 +107,7 @@
     "zipReadyText": "{{ count }} files were bundled into a ZIP.",
     "zipFailed": "Could not create the ZIP",
     "zipTooLarge": "The files are larger than 4 GB together, which a ZIP cannot hold. Download them individually.",
-    "zipError": "Something went wrong while bundling the files. Try downloading them individually.",
-    "privateTitle": "Private",
-    "privateText": "Files are processed on your device and never uploaded.",
-    "fastTitle": "Fast",
-    "fastText": "Images are processed in parallel on all your CPU cores.",
-    "freeTitle": "Free",
-    "freeText": "No sign-up, no watermark and no file limits."
+    "zipError": "Something went wrong while bundling the files. Try downloading them individually."
   },
   "summary": {
     "label": "Totals",
@@ -369,16 +346,6 @@
     "preload": "Download now",
     "retry": "Try again"
   },
-  "batch": {
-    "dropTitle": "Drop images and videos here",
-    "dropHint": "Mix any images and videos · folders work too · press Start when ready",
-    "intro": "Each kind gets its own preset. Images run in parallel, videos one at a time. Press Start when your list is ready.",
-    "images": "Images",
-    "videos": "Videos",
-    "imagePreset": "Image preset",
-    "videoPreset": "Video preset",
-    "videoHint": "Videos are saved as MP4 (H.264 + AAC)."
-  },
   "activity": {
     "engineLoading": "Downloading the video engine",
     "emptyTitle": "Nothing is processing",
@@ -391,7 +358,7 @@
     "general": "General",
     "about": "About & privacy",
     "clearData": "Clear saved data",
-    "clearDataMessage": "Reset all settings and clear the dashboard history on this device? Files in open lists are not affected.",
+    "clearDataMessage": "Reset all settings and clear the history on this device? Files in open lists are not affected.",
     "clearDataConfirm": "Clear data",
     "clearDataDone": "Settings were reset and the history was cleared.",
     "resetDefaults": "Reset to defaults",

@@ -2,7 +2,6 @@ import { InjectionToken } from '@angular/core';
 import { MenuConfig, MenuItem } from '../models/menu.model';
 
 export const MAIN_MENU: MenuItem[] = [
-  { id: 'dashboard', label: 'menu.dashboard', icon: 'pi pi-home', route: '/dashboard' },
   {
     id: 'image',
     label: 'menu.image',
@@ -48,13 +47,6 @@ export const MAIN_MENU: MenuItem[] = [
         route: '/video/convert',
       },
     ],
-  },
-  {
-    id: 'batch',
-    label: 'menu.batch',
-    icon: 'pi pi-objects-column',
-    route: '/batch',
-    group: 'menu.groupTools',
   },
 ];
 

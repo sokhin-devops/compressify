@@ -8,12 +8,7 @@ import { SETTINGS_ROUTES } from './features/settings/settings.routes';
  * FFmpeg when the first video job starts.
  */
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'dashboard' },
-  {
-    path: 'dashboard',
-    loadComponent: () => import('./features/dashboard/dashboard.component'),
-    data: { title: 'menu.dashboard', breadcrumb: [{ label: 'menu.dashboard' }] } satisfies PageMeta,
-  },
+  { path: '', pathMatch: 'full', redirectTo: 'image/compress' },
   {
     path: 'image',
     data: { title: 'menu.image', breadcrumb: [{ label: 'menu.image' }] } satisfies PageMeta,
@@ -67,11 +62,6 @@ export const routes: Routes = [
         } satisfies PageMeta,
       },
     ],
-  },
-  {
-    path: 'batch',
-    loadComponent: () => import('./features/batch/batch.component'),
-    data: { title: 'menu.batch', breadcrumb: [{ label: 'menu.batch' }] } satisfies PageMeta,
   },
   ...SETTINGS_ROUTES,
   {

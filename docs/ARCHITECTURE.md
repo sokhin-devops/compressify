@@ -13,15 +13,15 @@ src/app
 ```
 
 The dependency direction is `features → shared → media → core`. `media/` never imports UI code, so the
-engines can be unit-tested and reused (for example by the batch page) without components.
+engines can be unit-tested without components.
 
 ## 1. Shell and navigation (`core/`, `layout/`)
 
 Reused from `applayout` (see [LAYOUT-REFERENCE.md](LAYOUT-REFERENCE.md)). Compressify only supplies
 configuration:
 
-- `core/config/menu.config.ts`: Dashboard, Image (Compressor, Converter, Resizer), Video (Compressor,
-  Converter), Batch. Settings opens from the header gear, like the reference.
+- `core/config/menu.config.ts`: Image (Compressor, Converter, Resizer), Video (Compressor,
+  Converter). Settings opens from the header gear, like the reference.
 - `app.routes.ts`: every page is lazy-loaded and declares its title and breadcrumb in route `data`.
   Tools are switched from the main menu (the Image and Video dropdowns); there is no sub-tab bar.
 - `layout/activity-indicator`: replaces the reference's demo notifications with live processing
@@ -78,11 +78,11 @@ configuration:
 
 | Service | Responsibility |
 | --- | --- |
-| `ImageJobsService`, `VideoJobsService` | Turn a tool's settings into engine calls and output files (names, "keep the original if larger"); shared by the tool pages and the batch page |
+| `ImageJobsService`, `VideoJobsService` | Turn a tool's settings into engine calls and output files (names, "keep the original if larger"); shared by the tool pages |
 | `ToolQueueFactory` | Creates a tool's `JobQueue` wired to preferences (concurrency, auto-start, size limits), thumbnails/probing, history and the activity indicator |
 | `CapabilitiesService` | Detects encodable formats (WebP, AVIF), workers, OffscreenCanvas, WebAssembly, CPU threads |
 | `PreferencesService` | Persisted app settings: auto-start, keep the original when the output is larger, file-name suffix, parallel image jobs, unloading the idle video engine |
-| `HistoryService` | Persisted totals and recent activity for the dashboard (metadata only, never file contents) |
+| `HistoryService` | Persisted totals and recent activity (metadata only, never file contents) |
 | `DownloadService` | Saves one file, or all results as a ZIP (`zip.ts`: store-only writer, no dependency, streaming CRC-32) |
 | `ActivityService` | Aggregates registered queues for the header indicator |
 
@@ -111,13 +111,11 @@ Each feature is a lazy page plus a root store (`*.store.ts`) holding its persist
 
 | Route | Module | Engine |
 | --- | --- | --- |
-| `/dashboard` | Totals, tools, recent activity, privacy note | `HistoryService` |
 | `/image/compress` | Presets, format, quality, max size, target size | Image |
 | `/image/convert` | JPEG / PNG / WebP / AVIF*, quality, background for transparency | Image |
 | `/image/resize` | Fit within, crop to fill or percentage; size presets | Image |
 | `/video/compress` | Presets, CRF, resolution, FPS, speed, audio | Video |
 | `/video/convert` | MP4, WebM, MOV, MKV, GIF, MP3; fast stream copy | Video |
-| `/batch` | Mixed images and videos with one image and one video preset, ZIP download | Both |
 | `/settings/*` | General defaults, about & privacy (theme picker: header, local development only) | — |
 
 \* AVIF appears only when the browser can encode it.

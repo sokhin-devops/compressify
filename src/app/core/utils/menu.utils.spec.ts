@@ -11,12 +11,12 @@ import {
 } from './menu.utils';
 
 const image = MAIN_MENU.find((item) => item.id === 'image') as MenuItem;
-const dashboard = MAIN_MENU.find((item) => item.id === 'dashboard') as MenuItem;
+const imageCompress = image.children?.find((item) => item.id === 'image-compress') as MenuItem;
 
 describe('menu utils', () => {
   describe('cleanUrl / matchesRoute', () => {
     it('strips query, fragment and trailing slash', () => {
-      expect(cleanUrl('/dashboard/?x=1#top')).toBe('/dashboard');
+      expect(cleanUrl('/image/compress/?x=1#top')).toBe('/image/compress');
       expect(cleanUrl('/')).toBe('/');
     });
 
@@ -30,8 +30,8 @@ describe('menu utils', () => {
 
   describe('isMenuItemActive', () => {
     it('activates a leaf on its own route', () => {
-      expect(isMenuItemActive(dashboard, '/dashboard')).toBe(true);
-      expect(isMenuItemActive(dashboard, '/batch')).toBe(false);
+      expect(isMenuItemActive(imageCompress, '/image/compress')).toBe(true);
+      expect(isMenuItemActive(imageCompress, '/image/convert')).toBe(false);
     });
 
     it('activates a parent when any child route is active', () => {
@@ -75,13 +75,24 @@ describe('menu utils', () => {
 
   it('primaryRoute falls back to the first child route', () => {
     expect(primaryRoute(image)).toBe('/image/compress');
-    expect(primaryRoute(dashboard)).toBe('/dashboard');
+    expect(primaryRoute(imageCompress)).toBe('/image/compress');
   });
 
   it('groupMenu keeps order and splits on the group key', () => {
+    const items: MenuItem[] = [
+      { id: 'a', label: 'a', route: '/a' },
+      { id: 'b', label: 'b', route: '/b', group: 'g' },
+      { id: 'c', label: 'c', route: '/c', group: 'g' },
+    ];
+    const groups = groupMenu(items);
+    expect(groups.map((group) => group.group)).toEqual([undefined, 'g']);
+    expect(groups[0]?.items.map((item) => item.id)).toEqual(['a']);
+    expect(groups[1]?.items.map((item) => item.id)).toEqual(['b', 'c']);
+  });
+
+  it('groups the main menu under Tools', () => {
     const groups = groupMenu(MAIN_MENU);
-    expect(groups.map((group) => group.group)).toEqual([undefined, 'menu.groupTools']);
-    expect(groups[0]?.items.map((item) => item.id)).toEqual(['dashboard']);
-    expect(groups[1]?.items.map((item) => item.id)).toEqual(['image', 'video', 'batch']);
+    expect(groups.map((group) => group.group)).toEqual(['menu.groupTools']);
+    expect(groups[0]?.items.map((item) => item.id)).toEqual(['image', 'video']);
   });
 });

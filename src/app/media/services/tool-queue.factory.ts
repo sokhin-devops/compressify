@@ -27,13 +27,11 @@ export interface ToolQueueOptions {
   accepts: readonly MediaKind[];
   optionsKey: () => string;
   process: JobProcessor;
-  /** Overrides the auto-start preferences (the batch page always starts manually). */
-  autoStart?: boolean;
 }
 
 /**
  * Creates a tool's JobQueue wired to the app: concurrency and auto-start from
- * Preferences, thumbnails and video probing on add, dashboard history on
+ * Preferences, thumbnails and video probing on add, history on
  * success, and the header activity indicator.
  */
 @Injectable({ providedIn: 'root' })
@@ -49,7 +47,6 @@ export class ToolQueueFactory {
       maxBytes: MAX_BYTES,
       concurrency: () => ({ image: this.preferences.imageConcurrency(), video: 1 }),
       autoStart: (kinds) =>
-        options.autoStart ??
         [...kinds].every((kind) =>
           kind === 'image'
             ? this.preferences.state().autoStartImages

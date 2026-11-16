@@ -6,8 +6,7 @@ export type ToolId =
   | 'image-convert'
   | 'image-resize'
   | 'video-compress'
-  | 'video-convert'
-  | 'batch';
+  | 'video-convert';
 
 export interface ToolDefinition {
   id: ToolId;
@@ -19,7 +18,7 @@ export interface ToolDefinition {
   tone: ToolTone;
 }
 
-/** The tools as shown on the dashboard and in the activity indicator. */
+/** The tools as shown in the activity indicator. */
 export const TOOLS: readonly ToolDefinition[] = [
   {
     id: 'image-compress',
@@ -36,14 +35,6 @@ export const TOOLS: readonly ToolDefinition[] = [
     icon: 'pi pi-video',
     route: '/video/compress',
     tone: 'lavender',
-  },
-  {
-    id: 'batch',
-    label: 'menu.batch',
-    description: 'tools.batchText',
-    icon: 'pi pi-objects-column',
-    route: '/batch',
-    tone: 'peach',
   },
   {
     id: 'image-convert',

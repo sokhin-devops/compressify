@@ -55,13 +55,11 @@ library.
 
 | Route | What it does |
 | --- | --- |
-| `/dashboard` | Getting started, lifetime totals, all tools, recent activity |
 | `/image/compress` | JPEG/PNG/WebP/AVIF compression with presets or custom quality, max size and target file size |
 | `/image/convert` | Convert to JPEG, PNG, WebP or AVIF (when the browser can encode it), with a background for transparency |
 | `/image/resize` | Fit within, crop to an exact size or scale by percentage; common size presets |
 | `/video/compress` | H.264/AAC MP4 with presets or custom CRF, resolution, frame rate, speed and audio |
 | `/video/convert` | MP4, WebM (VP9), MOV, MKV, animated GIF or MP3; optional fast stream copy |
-| `/batch` | Mixed images and videos with one preset per kind; ZIP download |
 | `/settings` | General defaults, about & privacy (theme picker: header, local development only) |
 
 Every tool offers drag and drop (including folders), click/keyboard browsing and pasting; per-file
