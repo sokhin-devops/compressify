@@ -72,6 +72,55 @@ app-data-table {
   }
 }
 
+// Progress bars (p-progressbar): a pill with diagonal stripes in two shades
+// of the primary colour that slide forward while work runs. Determinate bars
+// fill up to their value; indeterminate ones (image jobs report no progress)
+// show the whole striped bar instead of PrimeNG's sliding segments.
+// Each usage sets its own height through `styleClass`.
+.p-progressbar {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+
+  .p-progressbar-value {
+    border-radius: inherit;
+    background-color: var(--color-primary);
+    background-image: linear-gradient(
+      45deg,
+      rgb(255 255 255 / 0.28) 25%,
+      transparent 25%,
+      transparent 50%,
+      rgb(255 255 255 / 0.28) 50%,
+      rgb(255 255 255 / 0.28) 75%,
+      transparent 75%,
+      transparent
+    );
+    background-size: 0.75rem 0.75rem;
+    animation: progress-stripes 0.6s linear infinite;
+  }
+}
+
+.p-progressbar-indeterminate .p-progressbar-value {
+  position: absolute;
+  inset: 0;
+
+  &::before,
+  &::after {
+    content: none;
+  }
+}
+
+@keyframes progress-stripes {
+  to {
+    background-position: 0.75rem 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-progressbar .p-progressbar-value {
+    animation: none;
+  }
+}
+
 // Base font size for PrimeNG 21 (@primeuix/themes 2), which has no typography
 // tokens: these components use 1rem (16px) instead of the app's base size.
 // The -sm / -lg variants keep their own sizes (formField sm/lg tokens).
