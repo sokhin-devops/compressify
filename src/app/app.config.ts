@@ -18,6 +18,7 @@ import { PageMetaService } from './core/services/page-meta.service';
 import { SplashService } from './core/services/splash.service';
 import { readStoredTheme, ThemeService } from './core/services/theme.service';
 import { routes } from './app.routes';
+import { restoreSavedTools } from './tool-stores';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -60,6 +61,8 @@ export const appConfig: ApplicationConfig = {
       inject(PageMetaService);
       // Keep the start-up screen until the first page is ready, then fade it out.
       inject(SplashService).hideWhenReady();
+      // After a reload, bring back this tab's file lists.
+      restoreSavedTools();
     }),
   ],
 };

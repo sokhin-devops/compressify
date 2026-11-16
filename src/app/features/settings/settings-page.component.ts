@@ -4,7 +4,6 @@ import { MessageService } from 'primeng/api';
 import { Button } from 'primeng/button';
 import { LanguageService } from '../../core/services/language.service';
 import { SettingsLayoutComponent } from '../../layout/settings-layout/settings-layout.component';
-import { HistoryService } from '../../media/services/history.service';
 import { PreferencesService } from '../../media/services/preferences.service';
 import { ConfirmDeleteService } from '../../shared/ui/confirm-delete/confirm-delete.service';
 
@@ -44,7 +43,6 @@ export default class SettingsPageComponent {
   private readonly confirm = inject(ConfirmDeleteService);
   private readonly messages = inject(MessageService);
   private readonly language = inject(LanguageService);
-  private readonly history = inject(HistoryService);
   private readonly preferences = inject(PreferencesService);
 
   protected async clearData(): Promise<void> {
@@ -55,7 +53,6 @@ export default class SettingsPageComponent {
       icon: 'pi pi-trash',
     });
     if (!confirmed) return;
-    this.history.clear();
     this.preferences.reset();
     this.messages.add({
       severity: 'success',

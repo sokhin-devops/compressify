@@ -79,10 +79,10 @@ configuration:
 | Service | Responsibility |
 | --- | --- |
 | `ImageJobsService`, `VideoJobsService` | Turn a tool's settings into engine calls and output files (names, "keep the original if larger"); shared by the tool pages |
-| `ToolQueueFactory` | Creates a tool's `JobQueue` wired to preferences (concurrency, auto-start, size limits), thumbnails/probing, history and the activity indicator |
+| `ToolQueueFactory` | Creates a tool's `JobQueue` wired to preferences (concurrency, auto-start, size limits), thumbnails/probing, the activity indicator and the tab session |
 | `CapabilitiesService` | Detects encodable formats (WebP, AVIF), workers, OffscreenCanvas, WebAssembly, CPU threads |
 | `PreferencesService` | Persisted app settings: auto-start, keep the original when the output is larger, file-name suffix, parallel image jobs, unloading the idle video engine |
-| `HistoryService` | Persisted totals and recent activity (metadata only, never file contents) |
+| `JobSessionService` | Keeps every tool's list (inputs, results, status) for the life of the browser tab, so a reload restores it and restarts interrupted work; see [Tab session](#tab-session) |
 | `DownloadService` | Saves one file, or all results as a ZIP (`zip.ts`: store-only writer, no dependency, streaming CRC-32) |
 | `ActivityService` | Aggregates registered queues for the header indicator |
 
@@ -119,6 +119,25 @@ Each feature is a lazy page plus a root store (`*.store.ts`) holding its persist
 | `/settings/*` | General defaults, about & privacy (theme picker: header, local development only) | — |
 
 \* AVIF appears only when the browser can encode it.
+
+## Tab session
+
+A reload must not lose the user's work, but files should not outlive the tab. `media/session/`:
+
+- `JobSessionService` gives each tab a session id, kept in sessionStorage (survives reloads, not
+  closing the tab). `ToolQueueFactory` attaches every queue to it.
+- `ToolSession` (one per tool) restores the saved jobs into the queue, then mirrors each change to
+  IndexedDB (`IdbJobStorage`, database `compressify-session`). Inputs are written once; job records
+  are rewritten only when the status, result, options or error change, never for progress. A kept
+  original is not stored twice. Inputs over 512 MB stay in memory only.
+- Work that was processing is saved as queued; if the tool was running when the page was left, it
+  starts again after the reload. While anything is processing, leaving the page asks for confirmation.
+- At start-up, `restoreSavedTools()` (`tool-stores.ts`) creates the stores of every tool with saved
+  jobs, so the activity indicator and restarts do not wait for the user to open that tool.
+- Each open tab holds a Web Lock named after its session. Every 30 seconds (and at start-up), files of
+  sessions whose lock is free are deleted: their tab was closed. A short grace period covers a tab that
+  is reloading; without Web Locks, sessions that missed heartbeats for 3 minutes are deleted instead.
+  A duplicated tab (which copies sessionStorage) finds the lock taken and starts its own session.
 
 ## Memory management
 

@@ -218,6 +218,48 @@ describe('JobQueue', () => {
     context.progress(0.6, 'job.stage.encoding');
     expect(queue.jobs()[0]!.progress).toBe(0.6);
   });
+
+  it('restores saved jobs first, with new object URLs, without starting them', async () => {
+    const prepared: string[] = [];
+    const queue = createQueue({ prepare: (job) => prepared.push(job.id) });
+    queue.add([file('new.jpg', 'image/jpeg')]);
+    const input = file('old.jpg', 'image/jpeg', 1000);
+    const output = new Blob([new Uint8Array(300)]);
+
+    const restored = queue.restore([
+      {
+        id: 'saved-1',
+        file: input,
+        kind: 'image',
+        status: 'done',
+        info: { width: 10 },
+        optionsKey: 'a',
+        result: { blob: output, fileName: 'old.jpg', size: 300, keptOriginal: false, elapsedMs: 1 },
+      },
+      { id: 'saved-2', file: input, kind: 'image', status: 'queued', info: {} },
+    ]);
+    await flush();
+
+    expect(restored.map((job) => job.id)).toEqual(['saved-1', 'saved-2']);
+    expect(queue.jobs().map((job) => job.file.name)).toEqual(['old.jpg', 'old.jpg', 'new.jpg']);
+    expect(queue.jobs()[0]).toMatchObject({ status: 'done', progress: 1 });
+    expect(queue.jobs()[0]!.result?.url).toMatch(/^blob:test\//);
+    expect(prepared).toEqual(expect.arrayContaining(['saved-1', 'saved-2']));
+    expect(queue.running()).toBe(false);
+    expect(pending.length).toBe(0);
+
+    // Jobs already in the list are not restored twice.
+    expect(
+      queue.restore([{ id: 'saved-2', file: input, kind: 'image', status: 'queued', info: {} }]),
+    ).toEqual([]);
+  });
+
+  it('gives new jobs ids that differ from earlier page loads', () => {
+    const queue = createQueue();
+    const { added } = queue.add([file('a.jpg', 'image/jpeg'), file('b.jpg', 'image/jpeg')]);
+    expect(new Set(added.map((job) => job.id)).size).toBe(2);
+    expect(added[0]!.id).toMatch(/^job-[a-z0-9]+-\d+$/);
+  });
 });
 
 describe('summarizeJobs', () => {

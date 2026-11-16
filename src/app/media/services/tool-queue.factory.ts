@@ -3,9 +3,9 @@ import { ToolId } from '../../core/config/tools.config';
 import { ImageEngineService } from '../image/image-engine.service';
 import { JobProcessor, MediaJob, MediaKind, ProcessedOutput } from '../models/media-job.model';
 import { JobQueue } from '../queue/job-queue';
+import { JobSessionService } from '../session/job-session.service';
 import { probeVideo } from '../video/video-probe';
 import { ActivityService } from './activity.service';
-import { HistoryService } from './history.service';
 import { PreferencesService } from './preferences.service';
 
 /**
@@ -31,14 +31,14 @@ export interface ToolQueueOptions {
 
 /**
  * Creates a tool's JobQueue wired to the app: concurrency and auto-start from
- * Preferences, thumbnails and video probing on add, history on
- * success, and the header activity indicator.
+ * Preferences, thumbnails and video probing on add, the header activity
+ * indicator, and the tab session that keeps the list across reloads.
  */
 @Injectable({ providedIn: 'root' })
 export class ToolQueueFactory {
   private readonly preferences = inject(PreferencesService);
-  private readonly history = inject(HistoryService);
   private readonly activity = inject(ActivityService);
+  private readonly session = inject(JobSessionService);
   private readonly images = inject(ImageEngineService);
 
   create(options: ToolQueueOptions): JobQueue {
@@ -53,9 +53,9 @@ export class ToolQueueFactory {
             : this.preferences.state().autoStartVideos,
         ),
       prepare: (job, target) => this.prepare(job, target),
-      onDone: (job) => this.history.record(job, options.id),
     });
     this.activity.register(queue);
+    this.session.attach(queue);
     return queue;
   }
 

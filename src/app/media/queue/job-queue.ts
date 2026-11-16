@@ -4,6 +4,7 @@ import {
   JobError,
   JobProcessor,
   JobResult,
+  JobStatus,
   MediaInfo,
   MediaJob,
   MediaKind,
@@ -28,10 +29,23 @@ export interface JobQueueConfig {
   process: JobProcessor;
   /** Start processing as soon as files of these kinds are added. */
   autoStart: (kinds: ReadonlySet<MediaKind>) => boolean;
-  /** Called once per added job (thumbnails, probing). */
+  /** Called once per added or restored job (thumbnails, probing). */
   prepare?: (job: MediaJob, queue: JobQueue) => void;
-  /** Called when a job finishes successfully. */
-  onDone?: (job: MediaJob) => void;
+}
+
+/** A job kept across a page reload: object URLs and progress are recreated. */
+export interface SavedJob {
+  id: string;
+  file: File;
+  kind: MediaKind;
+  /** Work that was processing is saved as queued: it starts over. */
+  status: Exclude<JobStatus, 'processing'>;
+  info: MediaInfo;
+  result?: Omit<JobResult, 'url'>;
+  error?: string;
+  errorParams?: Record<string, unknown>;
+  errorDetail?: string;
+  optionsKey?: string;
 }
 
 export interface AddResult {
@@ -46,6 +60,11 @@ export interface AddResult {
 const PROGRESS_STEP = 0.005;
 
 let jobCounter = 0;
+
+/** Unique across page reloads, so new jobs never clash with restored ones. */
+function nextJobId(): string {
+  return `job-${Date.now().toString(36)}-${++jobCounter}`;
+}
 
 function revokeResult(job: MediaJob): void {
   if (job.result) URL.revokeObjectURL(job.result.url);
@@ -99,7 +118,7 @@ export class JobQueue {
         continue;
       }
       added.push({
-        id: `job-${++jobCounter}`,
+        id: nextJobId(),
         file,
         kind,
         status: 'queued',
@@ -116,6 +135,26 @@ export class JobQueue {
       }
     }
     return { added, rejected, tooLarge };
+  }
+
+  /**
+   * Puts jobs saved before a page reload back at the top of the list, with new
+   * object URLs. They do not start by themselves.
+   */
+  restore(saved: readonly SavedJob[]): MediaJob[] {
+    const restored = saved
+      .filter((job) => !this.find(job.id))
+      .map(({ result, ...job }): MediaJob => ({
+        ...job,
+        progress: job.status === 'done' ? 1 : 0,
+        sourceUrl: URL.createObjectURL(job.file),
+        result: result && { ...result, url: URL.createObjectURL(result.blob) },
+      }));
+    if (restored.length > 0) {
+      this.jobsState.update((jobs) => [...restored, ...jobs]);
+      for (const job of restored) this.config.prepare?.(job, this);
+    }
+    return restored;
   }
 
   start(): void {
@@ -299,14 +338,13 @@ export class JobQueue {
         keptOriginal: output.keptOriginal === true,
         elapsedMs: performance.now() - started,
       };
-      const done = this.patch(id, {
+      this.patch(id, {
         status: 'done',
         progress: 1,
         stage: undefined,
         result,
         optionsKey,
       });
-      if (done) this.config.onDone?.(done);
     } catch (error) {
       if (!this.find(id)) return;
       if (controller.signal.aborted || isAbortError(error)) {
