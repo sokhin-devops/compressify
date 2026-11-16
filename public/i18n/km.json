@@ -4,11 +4,11 @@
   },
   "menu": {
     "image": "រូបភាព",
-    "imageCompressor": "បន្ថយរូបភាព",
+    "imageCompressor": "បន្ថយកម្រិតរូបភាព",
     "imageConverter": "បំប្លែងរូបភាព",
     "imageResizer": "ប្ដូរទំហំរូបភាព",
     "video": "វីដេអូ",
-    "videoCompressor": "បន្ថយវីដេអូ",
+    "videoCompressor": "បន្ថយកម្រិតវីដេអូ",
     "videoConverter": "បំប្លែងវីដេអូ",
     "groupTools": "ឧបករណ៍"
   },
@@ -401,12 +401,6 @@
     "capThreads": "ខ្សែស្រឡាយ CPU",
     "capThreadsHint": "រូបភាពត្រូវបានដំណើរការស្របគ្នាលើពួកវា។",
     "yes": "មាន",
-    "no": "មិនមាន",
-    "engineTitle": "ម៉ាស៊ីនវីដេអូ",
-    "engineText": "វីដេអូត្រូវបានដំណើរការដោយ FFmpeg ដែលបានចងក្រងទៅជា WebAssembly។ វាត្រូវបានផ្ទុកតែនៅពេលចាំបាច់ ហើយផ្ដល់ដោយគេហទំព័រនេះ មិនមែនភាគីទីបីទេ។",
-    "unload": "ដកចេញឥឡូវនេះ",
-    "creditsTitle": "ការទទួលស្គាល់",
-    "credits": "បង្កើតឡើងដោយប្រើ Angular, PrimeNG និង FFmpeg (ffmpeg.wasm)។ ការអ៊ិនកូដរូបភាពប្រើ Canvas API របស់កម្មវិធីរុករក។",
-    "license": "ស្នូល FFmpeg ដែលប្រើសម្រាប់វីដេអូ (@ffmpeg/core ជាមួយ x264) មានអាជ្ញាប័ណ្ណ GPL 2.0 ឬថ្មីជាងនេះ។"
+    "no": "មិនមាន"
   }
 }

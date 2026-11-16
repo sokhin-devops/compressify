@@ -1,9 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Button } from 'primeng/button';
 import { CapabilitiesService } from '../../media/services/capabilities.service';
-import { VideoEngineService } from '../../media/video/video-engine.service';
-import { EngineStatusComponent } from '../../shared/ui/engine-status/engine-status.component';
 
 interface Capability {
   label: string;
@@ -13,16 +10,15 @@ interface Capability {
   hint: string;
 }
 
-/** Privacy, what this browser supports, the video engine, and credits. */
+/** Privacy and what this browser supports. */
 @Component({
   selector: 'app-about-settings',
-  imports: [TranslocoPipe, Button, EngineStatusComponent],
+  imports: [TranslocoPipe],
   templateUrl: './about-settings.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export default class AboutSettingsComponent {
   private readonly capabilities = inject(CapabilitiesService);
-  protected readonly engine = inject(VideoEngineService);
 
   protected readonly privacyPoints = [
     { icon: 'pi pi-desktop', text: 'about.privacy1' },

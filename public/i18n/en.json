@@ -401,12 +401,6 @@
     "capThreads": "CPU threads",
     "capThreadsHint": "Images are processed in parallel across them.",
     "yes": "available",
-    "no": "not available",
-    "engineTitle": "Video engine",
-    "engineText": "Video is processed by FFmpeg compiled to WebAssembly. It is loaded only when needed and served by this site, not a third party.",
-    "unload": "Unload now",
-    "creditsTitle": "Credits",
-    "credits": "Built with Angular, PrimeNG and FFmpeg (ffmpeg.wasm). Image encoding uses the browser's Canvas API.",
-    "license": "The FFmpeg core used for video (@ffmpeg/core with x264) is licensed under the GPL 2.0 or later."
+    "no": "not available"
   }
 }

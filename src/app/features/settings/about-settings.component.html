@@ -54,33 +54,4 @@
       }
     </ul>
   </section>
-
-  <section class="app-card flex flex-col gap-3 p-5" aria-labelledby="about-engine">
-    <h3 id="about-engine" class="m-0 flex items-center gap-2 text-md font-semibold">
-      <i class="pi pi-video text-app-primary-strong" aria-hidden="true"></i>
-      {{ 'about.engineTitle' | transloco }}
-    </h3>
-    <p class="m-0 text-sm text-app-muted">{{ 'about.engineText' | transloco }}</p>
-    <app-engine-status />
-    @if (engine.state() === 'ready') {
-      <p-button
-        [label]="'about.unload' | transloco"
-        icon="pi pi-power-off"
-        severity="secondary"
-        [outlined]="true"
-        size="small"
-        class="self-start"
-        (onClick)="engine.terminate()"
-      />
-    }
-  </section>
-
-  <section class="app-card flex flex-col gap-2 p-5" aria-labelledby="about-credits">
-    <h3 id="about-credits" class="m-0 flex items-center gap-2 text-md font-semibold">
-      <i class="pi pi-heart text-app-primary-strong" aria-hidden="true"></i>
-      {{ 'about.creditsTitle' | transloco }}
-    </h3>
-    <p class="m-0 text-sm">{{ 'about.credits' | transloco }}</p>
-    <p class="m-0 text-xs text-app-muted">{{ 'about.license' | transloco }}</p>
-  </section>
 </div>
